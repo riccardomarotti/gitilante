@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/repository"
+
+import {
+  "moonbitlang/core/hashmap",
+  "ric/gitilante/git/history",
+  "ric/gitilante/model/commit",
+  "ric/gitilante/model/diff",
+  "ric/gitilante/model/refs",
+  "ric/gitilante/model/status",
+}
+
+// Values
+pub async fn discover(String) -> Repository
+
+// Errors
+
+// Types and methods
+pub(all) struct Repository {
+  root : String
+}
+pub async fn Repository::commit_diff(Self, String) -> @diff.Diff
+pub async fn Repository::commit_refs(Self) -> @hashmap.HashMap[String, Array[@refs.CommitRef]]
+pub async fn Repository::discard_file(Self, @status.StatusEntry) -> Unit
+pub async fn Repository::discard_hunk(Self, @diff.FileDiff, @diff.Hunk) -> Unit
+pub async fn Repository::discard_lines(Self, @diff.FileDiff, @diff.Hunk, Array[Int32]) -> Unit
+pub async fn Repository::file_history(Self, String, Int32, Int32) -> Array[@history.FileHistoryEntry]
+pub async fn Repository::files(Self) -> Array[String]
+pub async fn Repository::head(Self) -> @refs.HeadRef?
+pub async fn Repository::history(Self, Int32, Int32) -> Array[@commit.Commit]
+pub async fn Repository::revert_commit_hunk(Self, @diff.FileDiff, @diff.Hunk) -> Unit
+pub async fn Repository::stage_file(Self, @status.StatusEntry) -> Unit
+pub async fn Repository::stage_hunk(Self, @diff.FileDiff, @diff.Hunk) -> Unit
+pub async fn Repository::stage_lines(Self, @diff.FileDiff, @diff.Hunk, Array[Int32]) -> Unit
+pub async fn Repository::staged_diff(Self) -> @diff.Diff
+pub async fn Repository::status(Self) -> @status.Status
+pub async fn Repository::unstage_file(Self, @status.StatusEntry) -> Unit
+pub async fn Repository::unstage_hunk(Self, @diff.FileDiff, @diff.Hunk) -> Unit
+pub async fn Repository::unstage_lines(Self, @diff.FileDiff, @diff.Hunk, Array[Int32]) -> Unit
+pub async fn Repository::untracked_files(Self) -> Array[String]
+pub async fn Repository::working_tree_diff(Self) -> @diff.Diff
+
+// Type aliases
+
+// Traits

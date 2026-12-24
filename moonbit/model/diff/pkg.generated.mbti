@@ -71,7 +71,7 @@ pub(all) struct Hunk {
 pub fn Hunk::header_text(Self) -> String
 pub fn Hunk::stats(Self) -> DiffStats
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) struct IntralineSpan {
   start : Int32
   mut end : Int32

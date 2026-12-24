@@ -170,6 +170,15 @@ pub async fn TestRepo::chmod(self : TestRepo, relative : String, mode : Int) -> 
   @fs.chmod(self.join(relative), mode)
 }
 
+///| Opens the repository through the Gitilante backend.
+pub async fn TestRepo::repository(self : TestRepo) -> @repository.Repository raise {
+  try {
+    @repository.discover(self.root)
+  } catch {
+    err => fail("discover repository: \{err.to_string()}")
+  }
+}
+
 ///| Reads the current status through the Gitilante backend.
 pub async fn TestRepo::status(self : TestRepo) -> @mstatus.Status raise {
   try {

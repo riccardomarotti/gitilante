@@ -2,6 +2,7 @@
 package "ric/gitilante/testsupport"
 
 import {
+  "ric/gitilante/git/repository",
   "ric/gitilante/model/diff",
   "ric/gitilante/model/status",
 }
@@ -32,6 +33,7 @@ pub fn TestRepo::join(Self, String) -> String
 pub async fn TestRepo::new() -> Self
 pub async fn TestRepo::read(Self, String) -> Bytes
 pub async fn TestRepo::remove(Self, String) -> Unit
+pub async fn TestRepo::repository(Self) -> @repository.Repository
 pub async fn TestRepo::staged_diff(Self) -> @diff.Diff
 pub async fn TestRepo::status(Self) -> @status.Status
 pub async fn TestRepo::symlink(Self, String, String) -> Unit

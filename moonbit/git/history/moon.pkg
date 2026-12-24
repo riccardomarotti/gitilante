@@ -11,5 +11,11 @@ import {
 }
 
 import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
   "ric/gitilante/git/history" @history,
+  "ric/gitilante/git/patch" @patch,
+  "ric/gitilante/model/diff" @m,
+  "ric/gitilante/testsupport" @support,
 } for "test"

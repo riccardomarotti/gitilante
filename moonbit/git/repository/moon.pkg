@@ -17,3 +17,13 @@ import {
   "ric/gitilante/model/refs" @mrefs,
   "ric/gitilante/model/status" @mstatus,
 }
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "moonbitlang/core/env",
+  "ric/gitilante/git/repository" @repo,
+  "ric/gitilante/model/status" @mstatus,
+  "ric/gitilante/testsupport" @support,
+} for "test"

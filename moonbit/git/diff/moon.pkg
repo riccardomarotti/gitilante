@@ -8,6 +8,10 @@ import {
 }
 
 import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/debug",
   "ric/gitilante/git/diff" @diff,
+  "ric/gitilante/git/patch" @patch,
   "ric/gitilante/model/diff" @m,
+  "ric/gitilante/testsupport" @support,
 } for "test"

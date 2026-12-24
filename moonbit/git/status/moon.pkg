@@ -8,8 +8,11 @@ import {
 }
 
 import {
+  "moonbitlang/core/async",
   "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
   "moonbitlang/core/encoding/utf8" @utf8,
   "ric/gitilante/git/status" @status,
   "ric/gitilante/model/status" @m,
+  "ric/gitilante/testsupport" @support,
 } for "test"

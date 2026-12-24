@@ -1,6 +1,6 @@
 # Gitilante MoonBit Port — Progress
 
-Status: **Phase 1 nearly done: git backend + intraline complete; integration tests next**
+Status: **Phase 1 backend + integration tests complete (170/170); Phase 2 graph/hunk_split next**
 
 ## Completed
 
@@ -61,6 +61,11 @@ Status: **Phase 1 nearly done: git backend + intraline complete; integration tes
 - Note: String::substring indexes UTF-16 code units, but intraline offsets
   are Unicode scalar indices; char-based slicing helpers were added
   (matters only for astral characters such as emoji).
+- Rebuilt patches verified byte-for-byte against `git diff` / `git show`
+  output, and by feeding them to `git apply` (stale patches rejected).
+- Paths are Strings (possibly lossy) in this port; the reference keeps raw
+  bytes via OsString. The Rust tests that assert raw-byte path equality
+  were adapted (noted in file_history_test.mbt); UTF-8 tests pass as-is.
 
 ## Git backend porting state
 
@@ -79,4 +84,9 @@ Status: **Phase 1 nearly done: git backend + intraline complete; integration tes
 - [ ] git/conflict + conflict/* (Phase 3), then repository conflict ops
 - [ ] cli
 - [x] testsupport TestRepo
-- [ ] integration tests (tests/*.rs port)
+- [x] integration tests ported: status (15), diff (17), hunks (17), revert
+      (4), selected_lines (7), repository (5), edge (4), history (11),
+      file_history (5). Full suite: 170/170.
+      Remaining: tests/conflict.rs (with Phase 3), tests/graph.rs (with the
+      graph package), tests/search.rs (with Phase 4).
+- [ ] cli (arg parsing + open-target resolution)
