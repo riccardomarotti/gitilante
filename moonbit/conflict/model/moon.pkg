@@ -1,0 +1,7 @@
+// Conflict solver: data model.
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "ric/gitilante/conflict/resolution",
+}

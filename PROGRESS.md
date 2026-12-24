@@ -1,6 +1,6 @@
 # Gitilante MoonBit Port — Progress
 
-Status: **Phases 0-2 complete (197/197 tests); Phase 3 conflict logic next**
+Status: **Phases 0-3 complete (248/248 tests); Phase 4 search next**
 
 ## Completed
 
@@ -92,4 +92,10 @@ Status: **Phases 0-2 complete (197/197 tests); Phase 3 conflict logic next**
 - [x] graph (Phase 2): lane layout, 10 unit + 7 integration tests
 - [x] hunk_split (Phase 2): split with SPLIT_CONTEXT context windows,
       4 unit + 6 integration tests
+- [x] conflict/* (Phase 3): resolution, model, markers (byte-safe parser
+      with diff3 base and CRLF preservation), context (operation-aware
+      labels, never ours/theirs), presentation (classification, whole-file
+      choices, intraline marks) + git/conflict (operation detection from
+      pseudo-refs, stage blobs, guarded apply) + repository conflict ops
+- [ ] search/* (Phase 4)
 - [ ] cli (arg parsing + open-target resolution)

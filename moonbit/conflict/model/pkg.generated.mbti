@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/conflict/model"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/conflict/resolution",
+}
+
+// Values
+pub fn resolved_bytes(ConflictBlock, @resolution.ConflictResolution) -> Bytes?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ConflictBlock {
+  id : Int32
+  source_a : Bytes
+  base : Bytes?
+  source_b : Bytes
+  marker_a : String?
+  marker_base : String?
+  marker_b : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ConflictFile {
+  parts : Array[ConflictFilePart]
+}
+pub fn ConflictFile::build_resolved(Self, Array[@resolution.ConflictResolution]) -> Result[Bytes, @resolution.BuildError]
+pub fn ConflictFile::conflict_count(Self) -> Int32
+pub fn ConflictFile::conflicts(Self) -> Array[ConflictBlock]
+pub fn ConflictFile::from_parts(Array[ConflictFilePart]) -> Self
+pub fn ConflictFile::has_no_markers(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ConflictFilePart {
+  Plain(Bytes)
+  Conflict(ConflictBlock)
+}
+
+// Type aliases
+
+// Traits

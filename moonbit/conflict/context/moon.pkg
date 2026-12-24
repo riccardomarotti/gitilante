@@ -1,0 +1,9 @@
+// Conflict solver: operation-aware context and labels.
+
+import {
+  "moonbitlang/core/debug",
+}
+
+import {
+  "ric/gitilante/conflict/context" @context,
+} for "test"

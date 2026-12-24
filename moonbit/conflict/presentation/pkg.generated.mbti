@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/conflict/presentation"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/conflict/model",
+  "ric/gitilante/model/status",
+}
+
+// Values
+pub fn classify(@status.UnmergedInfo, Bytes?, Bytes?, Bytes?) -> ConflictPresentation
+
+pub fn intraline_marks(Bytes, Bytes) -> (LineMarks, LineMarks)
+
+pub fn is_binary(Bytes) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ConflictPresentation {
+  TextBlocks(@model.ConflictFile)
+  KeepOrDelete(Bytes, ConflictSide)
+  ResolveAsDeleted
+  WholeFileChoice(FileVersion, FileVersion)
+  AlreadyManuallyResolved
+  Unsupported(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ConflictSide {
+  SourceA
+  SourceB
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FileVersion {
+  bytes : Bytes
+  mode : Int32?
+  binary : Bool
+}
+
+pub(all) struct LineMarks {
+  marks : Array[Array[(Int32, Int32)]]
+}
+
+// Type aliases
+
+// Traits

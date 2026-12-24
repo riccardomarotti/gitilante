@@ -4,6 +4,7 @@ import {
   "moonbitlang/core/encoding/utf8" @utf8,
   "moonbitlang/core/hashmap" @hashmap,
   "ric/gitilante/git/command" @command,
+  "ric/gitilante/git/conflict" @gconflict,
   "ric/gitilante/git/diff",
   "ric/gitilante/git/error",
   "ric/gitilante/git/files",
@@ -20,9 +21,14 @@ import {
 
 import {
   "moonbitlang/core/async",
+  "moonbitlang/core/async/fs" @fs,
   "moonbitlang/core/debug",
   "moonbitlang/core/encoding/utf8" @utf8,
   "moonbitlang/core/env",
+  "ric/gitilante/conflict/context" @context,
+  "ric/gitilante/conflict/presentation" @presentation,
+  "ric/gitilante/conflict/resolution" @resolution,
+  "ric/gitilante/git/conflict" @gconflict,
   "ric/gitilante/git/repository" @repo,
   "ric/gitilante/model/status" @mstatus,
   "ric/gitilante/testsupport" @support,

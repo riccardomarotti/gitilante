@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/conflict/resolution"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BuildError {
+  Unresolved(Int32)
+  ResolutionCountMismatch(Int32, Int32)
+}
+pub fn BuildError::message(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ConflictResolution {
+  Unresolved
+  SourceA
+  SourceB
+  SourceAThenB
+  SourceBThenA
+  Custom(Bytes)
+}
+pub fn ConflictResolution::is_resolved(Self) -> Bool
+
+// Type aliases
+
+// Traits

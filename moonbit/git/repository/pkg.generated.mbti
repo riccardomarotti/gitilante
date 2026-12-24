@@ -3,6 +3,7 @@ package "ric/gitilante/git/repository"
 
 import {
   "moonbitlang/core/hashmap",
+  "ric/gitilante/git/conflict",
   "ric/gitilante/git/history",
   "ric/gitilante/model/commit",
   "ric/gitilante/model/diff",
@@ -19,8 +20,11 @@ pub async fn discover(String) -> Repository
 pub(all) struct Repository {
   root : String
 }
+pub async fn Repository::apply_conflict_resolution(Self, String, Bytes) -> Unit
 pub async fn Repository::commit_diff(Self, String) -> @diff.Diff
 pub async fn Repository::commit_refs(Self) -> @hashmap.HashMap[String, Array[@refs.CommitRef]]
+pub async fn Repository::conflict(Self, String) -> @conflict.ConflictLoad?
+pub async fn Repository::conflict_file_unchanged(Self, String, Bytes?) -> Bool
 pub async fn Repository::discard_file(Self, @status.StatusEntry) -> Unit
 pub async fn Repository::discard_hunk(Self, @diff.FileDiff, @diff.Hunk) -> Unit
 pub async fn Repository::discard_lines(Self, @diff.FileDiff, @diff.Hunk, Array[Int32]) -> Unit
@@ -28,6 +32,9 @@ pub async fn Repository::file_history(Self, String, Int32, Int32) -> Array[@hist
 pub async fn Repository::files(Self) -> Array[String]
 pub async fn Repository::head(Self) -> @refs.HeadRef?
 pub async fn Repository::history(Self, Int32, Int32) -> Array[@commit.Commit]
+pub async fn Repository::mark_deleted(Self, String) -> Unit
+pub async fn Repository::mark_resolved(Self, String) -> Unit
+pub async fn Repository::resolve_conflict(Self, String, @status.UnmergedInfo, Bytes?, @conflict.ApplyAction) -> @conflict.ApplyOutcome
 pub async fn Repository::revert_commit_hunk(Self, @diff.FileDiff, @diff.Hunk) -> Unit
 pub async fn Repository::stage_file(Self, @status.StatusEntry) -> Unit
 pub async fn Repository::stage_hunk(Self, @diff.FileDiff, @diff.Hunk) -> Unit

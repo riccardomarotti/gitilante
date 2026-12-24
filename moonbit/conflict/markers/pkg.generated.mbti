@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/conflict/markers"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/conflict/model",
+}
+
+// Values
+pub fn parse(Bytes) -> Result[@model.ConflictFile, MarkerParseError]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum MarkerParseError {
+  Malformed(Int32, String)
+}
+pub fn MarkerParseError::message(Self) -> String
+
+// Type aliases
+
+// Traits

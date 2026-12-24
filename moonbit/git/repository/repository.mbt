@@ -259,3 +259,60 @@ async fn Repository::run_on_paths(
   })]
   ignore(@command.run(self.root, [..args, ..paths]))
 }
+// --- Conflict solver operations (§38-§58) ---
+
+///| Loads the conflict state of one path for the conflict solver (§58).
+///
+/// Returns `None` when the path is not unmerged right now.
+pub async fn Repository::conflict(
+  self : Repository,
+  path : String,
+) -> @gconflict.ConflictLoad? raise {
+  @gconflict.load(self.root, path)
+}
+
+///| Verifies the file still matches the solver's snapshot (§39).
+pub async fn Repository::conflict_file_unchanged(
+  self : Repository,
+  path : String,
+  snapshot : Bytes?,
+) -> Bool raise {
+  @gconflict.unchanged_since(self.root, path, snapshot)
+}
+
+///| Writes a conflict resolution and stages it (§43).
+pub async fn Repository::apply_conflict_resolution(
+  self : Repository,
+  path : String,
+  content : Bytes,
+) -> Unit raise {
+  @gconflict.apply_resolution(self.root, path, content)
+}
+
+///| Stages the current content as the resolution without editing it (§41).
+pub async fn Repository::mark_resolved(
+  self : Repository,
+  path : String,
+) -> Unit raise {
+  @gconflict.mark_resolved(self.root, path)
+}
+
+///| Resolves a file-level conflict by deleting the file (§45).
+pub async fn Repository::mark_deleted(
+  self : Repository,
+  path : String,
+) -> Unit raise {
+  @gconflict.mark_deleted(self.root, path)
+}
+
+///| Applies a conflict action after re-verifying the file and the conflict
+///| stages are still the ones the solver opened (§39-40).
+pub async fn Repository::resolve_conflict(
+  self : Repository,
+  path : String,
+  expected : @mstatus.UnmergedInfo,
+  snapshot : Bytes?,
+  action : @gconflict.ApplyAction,
+) -> @gconflict.ApplyOutcome raise {
+  @gconflict.apply_resolution_checked(self.root, path, expected, snapshot, action)
+}

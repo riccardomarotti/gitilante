@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/conflict"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/conflict/context",
+  "ric/gitilante/conflict/presentation",
+  "ric/gitilante/model/status",
+}
+
+// Values
+pub async fn apply_resolution(String, String, Bytes) -> Unit
+
+pub async fn apply_resolution_checked(String, String, @status.UnmergedInfo, Bytes?, ApplyAction) -> ApplyOutcome
+
+pub async fn conflict_context(String) -> @context.ConflictContext
+
+pub async fn load(String, String) -> ConflictLoad?
+
+pub async fn mark_deleted(String, String) -> Unit
+
+pub async fn mark_resolved(String, String) -> Unit
+
+pub async fn unchanged_since(String, String, Bytes?) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ApplyAction {
+  Write(Bytes)
+  Stage
+  Delete
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ApplyOutcome {
+  Applied
+  Stale
+}
+
+pub(all) struct ConflictLoad {
+  context : @context.ConflictContext
+  unmerged : @status.UnmergedInfo
+  working_tree : Bytes?
+  stage_a : Bytes?
+  stage_b : Bytes?
+  presentation : @presentation.ConflictPresentation
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/conflict/context"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CommitIdentity {
+  oid : String?
+  subject : String?
+  refs : Array[String]
+}
+pub fn CommitIdentity::CommitIdentity() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ConflictContext {
+  operation : ConflictOperation
+  current_branch : String?
+  source_a : ConflictSource
+  source_b : ConflictSource
+}
+pub fn ConflictContext::a_then_b_action(Self) -> String
+pub fn ConflictContext::b_then_a_action(Self) -> String
+pub fn ConflictContext::description(Self) -> String?
+pub fn ConflictContext::new(ConflictOperation, String?, CommitIdentity, CommitIdentity) -> Self
+pub fn ConflictContext::use_a_action(Self) -> String
+pub fn ConflictContext::use_b_action(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ConflictOperation {
+  Merge
+  Rebase
+  CherryPick
+  Revert
+  Unknown
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ConflictSource {
+  label : String
+  oid : String?
+  subject : String?
+  refs : Array[String]
+}
+
+// Type aliases
+
+// Traits

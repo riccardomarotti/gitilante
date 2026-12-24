@@ -1,0 +1,14 @@
+// Conflict solver: conflict classification for the visual solver.
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/conflict/markers",
+  "ric/gitilante/conflict/model",
+  "ric/gitilante/intraline",
+  "ric/gitilante/model/status" @mstatus,
+}
+
+import {
+  "ric/gitilante/conflict/presentation" @presentation,
+} for "test"

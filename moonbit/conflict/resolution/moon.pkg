@@ -1,0 +1,5 @@
+// Conflict solver: per-block resolution state.
+
+import {
+  "moonbitlang/core/debug",
+}

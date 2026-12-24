@@ -1,0 +1,16 @@
+// Conflict solver: marker parsing.
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/conflict/model",
+}
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/conflict/markers" @markers,
+  "ric/gitilante/conflict/model" @model,
+  "ric/gitilante/conflict/resolution" @resolution,
+} for "test"
