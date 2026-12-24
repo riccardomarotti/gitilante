@@ -1,0 +1,13 @@
+// Shared text matching for every search scope.
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/encoding/utf16",
+  "moonbitlang/core/string" @string,
+  "ric/gitilante/search/query" @query,
+}
+
+import {
+  "ric/gitilante/search/matcher" @matcher,
+  "ric/gitilante/search/query" @query,
+} for "test"

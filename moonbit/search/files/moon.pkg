@@ -1,0 +1,13 @@
+// Files provider: fuzzy path matching.
+
+import {
+  "ric/gitilante/search/matcher",
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+}
+
+import {
+  "ric/gitilante/search/files" @files,
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+} for "test"

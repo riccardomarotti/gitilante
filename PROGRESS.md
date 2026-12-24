@@ -1,6 +1,6 @@
 # Gitilante MoonBit Port — Progress
 
-Status: **Phases 0-3 complete (248/248 tests); Phase 4 search next**
+Status: **Phases 0-4 complete (266/266 tests); Phase 5 FFI surface next**
 
 ## Completed
 
@@ -97,5 +97,13 @@ Status: **Phases 0-3 complete (248/248 tests); Phase 4 search next**
       labels, never ours/theirs), presentation (classification, whole-file
       choices, intraline marks) + git/conflict (operation detection from
       pseudo-refs, stage blobs, guarded apply) + repository conflict ops
-- [ ] search/* (Phase 4)
+- [x] search/* (Phase 4): query model (smart case via lowercasing),
+      matcher (char-based offsets; regex via core string regex engine with
+      Rust shorthand translation and (?i:...) wrapping), result model,
+      changes/files/contents/history/history_changes providers, scope
+      dispatch (All never runs History Changes; invalid regex reported
+      before providers). 3+11+4+5+5+10 tests.
+      IMPORTANT FINDING: MoonBit core `Compare for String` is length-first
+      in this version; lexicographic ordering requires `lexical_compare`.
+      Fixed refs and files-provider ordering accordingly.
 - [ ] cli (arg parsing + open-target resolution)

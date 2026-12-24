@@ -1,0 +1,6 @@
+// Search result model.
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/model/diff" @mdiff,
+}

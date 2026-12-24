@@ -1,0 +1,20 @@
+// Changes provider: matches on changed lines of the loaded diffs.
+
+import {
+  "ric/gitilante/model/diff" @mdiff,
+  "ric/gitilante/search/matcher",
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+}
+
+import {
+  "ric/gitilante/model/diff" @mdiff,
+  "ric/gitilante/search/changes" @changes,
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+} for "test"
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/search/changes" @changes,
+} for "test"

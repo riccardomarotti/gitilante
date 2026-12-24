@@ -39,13 +39,7 @@ fn compare_commit_refs(a : @m.CommitRef, b : @m.CommitRef) -> Int {
   if by_kind != 0 {
     return by_kind
   }
-  if a.name < b.name {
-    -1
-  } else if a.name > b.name {
-    1
-  } else {
-    0
-  }
+  a.name.lexical_compare(b.name)
 }
 
 ///| Resolves HEAD (BRANCH.md section 11).

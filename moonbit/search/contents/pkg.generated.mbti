@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/search/contents"
+
+import {
+  "ric/gitilante/git/repository",
+  "ric/gitilante/search/query",
+  "ric/gitilante/search/result",
+}
+
+// Values
+pub async fn scan_file(String, String, @query.SearchQuery, Array[@result.SearchResult]) -> Unit
+
+pub async fn search(@query.SearchQuery, @repository.Repository, Array[String]) -> Array[@result.SearchResult]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

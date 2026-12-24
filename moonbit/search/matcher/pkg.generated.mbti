@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/search/matcher"
+
+import {
+  "ric/gitilante/search/query",
+}
+
+// Values
+pub fn chars_match(Char, Char, Bool) -> Bool
+
+pub fn find_matches(String, String, Bool) -> Array[(Int32, Int32)]
+
+pub fn find_matches_auto(String, @query.SearchQuery) -> Result[Array[(Int32, Int32)], String]
+
+pub fn find_matches_regex(String, String, Bool) -> Result[Array[(Int32, Int32)], String]
+
+pub fn text_contains(String, String, Bool) -> Bool
+
+pub fn text_equals(String, String, Bool) -> Bool
+
+pub fn text_starts_with(String, String, Bool) -> Bool
+
+pub fn validate(@query.SearchQuery) -> Result[Unit, String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

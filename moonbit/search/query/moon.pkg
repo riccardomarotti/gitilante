@@ -1,0 +1,9 @@
+// Search query model.
+
+import {
+  "moonbitlang/core/debug",
+}
+
+import {
+  "ric/gitilante/search/query" @query,
+} for "test"

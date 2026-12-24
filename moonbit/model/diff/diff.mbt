@@ -176,3 +176,18 @@ pub(all) struct DiffLine {
 pub fn DiffLine::text(self : DiffLine) -> String {
   @utf8.decode_lossy(self.content)
 }
+///| Side of the repository a diff was taken from.
+///
+/// Defined in the diff model (not the UI) so the search providers can carry
+/// it without depending on the UI package.
+#derive(Eq, @debug.Debug)
+pub(all) enum DiffSide {
+  /// The index (`git diff --cached`).
+  Staged
+  /// The working tree (`git diff`).
+  Unstaged
+  /// A historical commit (`git show`); hunks get their actions in Fase 6.
+  History
+  /// A conflicted file (combined diff), read-only.
+  Conflicted
+}

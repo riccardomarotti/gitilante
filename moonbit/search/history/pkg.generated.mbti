@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/search/history"
+
+import {
+  "moonbitlang/core/hashmap",
+  "ric/gitilante/git/repository",
+  "ric/gitilante/model/refs",
+  "ric/gitilante/search/query",
+  "ric/gitilante/search/result",
+}
+
+// Values
+pub async fn search(@query.SearchQuery, @repository.Repository, @hashmap.HashMap[String, Array[@refs.CommitRef]]) -> Array[@result.SearchResult]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

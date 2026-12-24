@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/search/changes"
+
+import {
+  "ric/gitilante/model/diff",
+  "ric/gitilante/search/query",
+  "ric/gitilante/search/result",
+}
+
+// Values
+pub fn search(@query.SearchQuery, @diff.Diff, @diff.Diff) -> Array[@result.SearchResult]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

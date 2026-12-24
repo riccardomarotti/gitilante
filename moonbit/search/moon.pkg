@@ -1,0 +1,28 @@
+// Repository-wide search: scope dispatch and constants.
+
+import {
+  "moonbitlang/core/hashmap" @hashmap,
+  "ric/gitilante/git/repository" @grepo,
+  "ric/gitilante/model/diff" @mdiff,
+  "ric/gitilante/search/changes",
+  "ric/gitilante/search/contents",
+  "ric/gitilante/search/files",
+  "ric/gitilante/search/history",
+  "ric/gitilante/search/history_changes",
+  "ric/gitilante/search/matcher",
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+}
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/debug",
+  "ric/gitilante/model/diff" @mdiff,
+  "ric/gitilante/search" @search,
+  "ric/gitilante/search/contents" @contents,
+  "ric/gitilante/search/history" @history,
+  "ric/gitilante/search/history_changes" @history_changes,
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+  "ric/gitilante/testsupport" @support,
+} for "test"

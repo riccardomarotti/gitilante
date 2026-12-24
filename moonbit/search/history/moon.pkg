@@ -1,0 +1,21 @@
+// History provider: commit metadata search.
+
+import {
+  "moonbitlang/core/hashmap" @hashmap,
+  "ric/gitilante/git/history",
+  "ric/gitilante/git/repository" @grepo,
+  "ric/gitilante/model/commit" @mcommit,
+  "ric/gitilante/model/refs" @mrefs,
+  "ric/gitilante/search/matcher",
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+}
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/debug",
+  "ric/gitilante/search/history" @history_search,
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+  "ric/gitilante/testsupport" @support,
+} for "test"

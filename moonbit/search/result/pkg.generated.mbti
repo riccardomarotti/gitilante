@@ -1,0 +1,74 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/search/result"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/model/diff",
+}
+
+// Values
+pub let search_results_per_provider : Int32
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ChangeSearchResult {
+  path : String
+  side : @diff.DiffSide
+  hunk_index : Int32
+  line_index : Int32
+  kind : @diff.DiffLineKind
+  snippet : String
+  match_ranges : Array[MatchRange]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CommitSearchResult {
+  oid : String
+  subject : String
+  author : String
+  refs : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ContentSearchResult {
+  path : String
+  line_number : Int32
+  column : Int32?
+  snippet : String
+  match_ranges : Array[MatchRange]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FileSearchResult {
+  path : String
+  name : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HistoryChangeSearchResult {
+  oid : String
+  subject : String
+  author : String
+  paths : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MatchRange {
+  start : Int32
+  end : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SearchResult {
+  Change(ChangeSearchResult)
+  File(FileSearchResult)
+  Content(ContentSearchResult)
+  Commit(CommitSearchResult)
+  HistoryChange(HistoryChangeSearchResult)
+}
+
+// Type aliases
+
+// Traits

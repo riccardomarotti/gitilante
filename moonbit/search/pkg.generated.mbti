@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/search"
+
+import {
+  "ric/gitilante/git/repository",
+  "ric/gitilante/model/diff",
+  "ric/gitilante/search/query",
+  "ric/gitilante/search/result",
+}
+
+// Values
+pub async fn run(@query.SearchQuery, @diff.Diff, @diff.Diff, @repository.Repository) -> SearchOutcome
+
+pub let search_results_per_provider : Int32
+
+// Errors
+
+// Types and methods
+pub struct SearchOutcome {
+  results : Array[@result.SearchResult]
+  error : String?
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,22 @@
+// Contents provider: working tree file contents.
+
+import {
+  "moonbitlang/core/async/fs" @fs,
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/grep",
+  "ric/gitilante/git/repository" @grepo,
+  "ric/gitilante/search/matcher",
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+}
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs" @fs,
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/repository" @grepo,
+  "ric/gitilante/search/contents" @contents,
+  "ric/gitilante/search/query" @query,
+  "ric/gitilante/search/result" @result,
+  "ric/gitilante/testsupport" @support,
+} for "test"

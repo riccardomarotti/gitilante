@@ -2,6 +2,7 @@
 package "ric/gitilante/model/commit"
 
 // Values
+pub fn relative_time(Int64) -> String
 
 // Errors
 

@@ -31,6 +31,14 @@ pub(all) enum DiffLineKind {
   NoNewlineMarker
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum DiffSide {
+  Staged
+  Unstaged
+  History
+  Conflicted
+}
+
 pub(all) struct DiffStats {
   mut additions : Int32
   mut deletions : Int32
