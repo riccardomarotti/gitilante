@@ -2,3 +2,6 @@
 /dist/
 docs
 demo.mp4
+moonbit/_build/
+moonbit/.repos/
+moonbit/target/

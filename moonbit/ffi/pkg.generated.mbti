@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/ffi"
+
+import {
+  "moonbitlang/core/async/external_loop_integration",
+}
+
+// Values
+pub fn adw_application(String) -> Obj
+
+pub fn adw_application_window(Obj) -> Obj
+
+pub fn application_activate(Obj) -> Unit
+
+pub fn application_hold(Obj) -> Unit
+
+pub fn application_release(Obj) -> Unit
+
+pub fn connect_close_request(Obj, (Obj) -> Unit) -> UInt64
+
+pub fn connect_signal(Obj, String, (Obj) -> Unit) -> UInt64
+
+pub fn gtk_application(String) -> Obj
+
+pub fn install() -> Unit
+
+pub fn style_manager_is_dark() -> Bool
+
+pub fn window(Obj) -> Obj
+
+pub fn window_close(Obj) -> Unit
+
+pub fn window_present(Obj) -> Unit
+
+pub fn window_set_default_size(Obj, Int32, Int32) -> Unit
+
+pub fn window_set_title(Obj, String) -> Unit
+
+// Errors
+
+// Types and methods
+type GtkMainLoop
+pub impl @external_loop_integration.ExternalEventLoop for GtkMainLoop
+
+type Obj
+
+// Type aliases
+
+// Traits

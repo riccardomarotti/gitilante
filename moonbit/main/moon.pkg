@@ -1,0 +1,9 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+import {
+  "ric/gitilante/ffi" @ffi,
+  "moonbitlang/core/async" @async,
+  "moonbitlang/core/ref",
+}

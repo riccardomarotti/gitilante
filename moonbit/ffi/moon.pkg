@@ -1,0 +1,18 @@
+// Native FFI package: hand-written shims for GLib, GTK4, libadwaita and
+// GtkSourceView 5. Only `native` is supported.
+import {
+  "moonbitlang/core/encoding/utf8" @encoding/utf8,
+  "moonbitlang/core/async/external_loop_integration" @extloop,
+  "moonbitlang/core/async" @async,
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "library")
+
+options(
+  link: { "native": { "stub-cc-flags": "${build.GITILANTE_CC_FLAGS}" } },
+  "native-stub": [ "glib.c", "gtk.c", "adw.c", "sourceview.c" ],
+)
+
+formatter(ignore: [ "gtk.mbt", "glib.mbt", "adw.mbt", "sourceview.mbt" ])
