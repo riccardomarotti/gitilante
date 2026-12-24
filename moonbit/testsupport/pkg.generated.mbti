@@ -31,6 +31,7 @@ pub async fn TestRepo::git_bytes(Self, Array[String]) -> Bytes
 pub async fn TestRepo::git_with_stdin(Self, Array[String], Bytes) -> (Bool, String, String)
 pub fn TestRepo::join(Self, String) -> String
 pub async fn TestRepo::new() -> Self
+pub async fn TestRepo::new_no_init() -> Self
 pub async fn TestRepo::read(Self, String) -> Bytes
 pub async fn TestRepo::remove(Self, String) -> Unit
 pub async fn TestRepo::repository(Self) -> @repository.Repository

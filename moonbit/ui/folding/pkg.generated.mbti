@@ -1,0 +1,97 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/ui/folding"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/hashmap",
+  "moonbitlang/core/hashset",
+  "ric/gitilante/model/diff",
+}
+
+// Values
+pub fn document_key_for(DiffSideTag, String) -> DiffDocumentKey?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum DiffDocumentKey {
+  Unstaged(String)
+  Staged(String)
+  Conflicted(String)
+  Commit(String)
+}
+pub impl Hash for DiffDocumentKey
+
+pub struct DiffFoldState {
+  collapsed_files : @hashset.HashSet[FileFoldKey]
+  collapsed_hunks : @hashset.HashSet[HunkFoldKey]
+}
+pub fn DiffFoldState::DiffFoldState() -> Self
+pub fn DiffFoldState::apply(Self, FoldAction, @diff.Diff) -> Unit
+pub fn DiffFoldState::collapse_all_files(Self, @diff.Diff) -> Unit
+pub fn DiffFoldState::collapse_all_hunks(Self, @diff.Diff) -> Unit
+pub fn DiffFoldState::collapsed_file_count(Self) -> Int32
+pub fn DiffFoldState::collapsed_hunk_count(Self) -> Int32
+pub fn DiffFoldState::expand_all_files(Self, @diff.Diff) -> Unit
+pub fn DiffFoldState::expand_all_hunks(Self, @diff.Diff) -> Unit
+pub fn DiffFoldState::is_file_collapsed(Self, FileFoldKey) -> Bool
+pub fn DiffFoldState::is_hunk_collapsed(Self, HunkFoldKey) -> Bool
+pub fn DiffFoldState::prune(Self, @diff.Diff) -> Unit
+pub fn DiffFoldState::reveal_hunk(Self, @diff.FileDiff, @diff.Hunk) -> Unit
+pub fn DiffFoldState::reveal_key(Self, HunkFoldKey) -> Unit
+pub fn DiffFoldState::toggle_file(Self, FileFoldKey) -> Unit
+pub fn DiffFoldState::toggle_hunk(Self, HunkFoldKey) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DiffSideTag {
+  StagedTag
+  UnstagedTag
+  ConflictedTag
+  HistoryTag
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FileFoldKey {
+  old_path : String?
+  new_path : String?
+}
+pub fn FileFoldKey::from_file(@diff.FileDiff) -> Self
+pub impl Hash for FileFoldKey
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FoldAction {
+  CollapseAllFiles
+  ExpandAllFiles
+  CollapseAllHunks
+  ExpandAllHunks
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FoldFocus {
+  File(FileFoldKey)
+  Hunk(HunkFoldKey)
+}
+
+pub struct FoldStateStore {
+  documents : @hashmap.HashMap[DiffDocumentKey, DiffFoldState]
+}
+pub fn FoldStateStore::FoldStateStore() -> Self
+pub fn FoldStateStore::for_document(Self, DiffDocumentKey) -> DiffFoldState
+pub fn FoldStateStore::prune(Self, DiffDocumentKey, @diff.Diff) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HunkFoldKey {
+  file : FileFoldKey
+  old_start : Int32
+  old_count : Int32
+  new_start : Int32
+  new_count : Int32
+  header : String
+}
+pub fn HunkFoldKey::from_hunk(@diff.FileDiff, @diff.Hunk) -> Self
+pub impl Hash for HunkFoldKey
+
+// Type aliases
+
+// Traits

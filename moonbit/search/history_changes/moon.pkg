@@ -1,7 +1,7 @@
 // History Changes provider: pickaxe (-S) and diff regex (-G) commit search.
 
 import {
-  "ric/gitilante/git/history",
+  "ric/gitilante/git/history" @githistory,
   "ric/gitilante/git/repository" @grepo,
   "ric/gitilante/model/commit" @mcommit,
   "ric/gitilante/search/query" @query,

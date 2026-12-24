@@ -1,0 +1,16 @@
+// Text-only clipboard actions and payload construction.
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/patch" @patch,
+  "ric/gitilante/model/commit" @mcommit,
+  "ric/gitilante/model/diff" @mdiff,
+}
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/git/diff",
+  "ric/gitilante/model/commit" @mcommit,
+  "ric/gitilante/ui/clipboard" @clipboard,
+} for "test"

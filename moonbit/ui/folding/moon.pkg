@@ -1,0 +1,15 @@
+// Diff folding state: stable keys and collapse state.
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/hashmap" @hashmap,
+  "moonbitlang/core/hashset" @hashset,
+  "ric/gitilante/model/diff" @mdiff,
+}
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/model/diff" @mdiff,
+  "ric/gitilante/ui/folding" @folding,
+} for "test"

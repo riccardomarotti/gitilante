@@ -34,7 +34,7 @@ pub async fn search(
     filters.push("--regexp-ignore-case")
   }
   let commits = try {
-    @history.log_filtered(root, filters, @result.search_results_per_provider)
+    @githistory.log_filtered(root, filters, @result.search_results_per_provider)
   } catch {
     err => return Err(err.to_string())
   }

@@ -132,6 +132,13 @@ process spawning, mirroring the Rust helpers in `tests/common/mod.rs`.
    repository, keyboard matrix, packaging notes (desktop file etc. are
    out of scope for the MoonBit tree itself).
 
+## Current status (see PROGRESS.md)
+
+Phases 0-4 are complete and tested (289/289 tests). The FFI surface in
+`moonbit/ffi` (widgets, signals, drawing, dialogs, syntax highlighting) is
+written and compiles; the MoonBit UI layer (Phases 6-7) is the remaining
+work.
+
 ## Non-goals
 
 - No Windows/macOS support (Rust reference is Linux-only as well).

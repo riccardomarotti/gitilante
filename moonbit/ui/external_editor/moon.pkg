@@ -1,0 +1,10 @@
+// External editor selection and opening.
+
+import {
+  "moonbitlang/core/debug",
+}
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/ui/external_editor" @external_editor,
+} for "test"

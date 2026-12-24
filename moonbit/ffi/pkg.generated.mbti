@@ -3,12 +3,17 @@ package "ric/gitilante/ffi"
 
 import {
   "moonbitlang/core/async/external_loop_integration",
+  "moonbitlang/core/debug",
 }
 
 // Values
+pub fn add_css(String) -> Unit
+
 pub fn adw_application(String) -> Obj
 
 pub fn adw_application_window(Obj) -> Obj
+
+pub fn alert_dialog_new(String, String, String, String) -> Obj
 
 pub fn application_activate(Obj) -> Unit
 
@@ -18,17 +23,165 @@ pub fn application_register(Obj) -> Bool
 
 pub fn application_release(Obj) -> Unit
 
+pub fn box_new(Int32, Int32) -> Obj
+
+pub fn buffer_create_tag(Obj, String) -> Obj
+
+pub fn buffer_get_text(Obj) -> String
+
+pub fn buffer_set_text(Obj, String) -> Unit
+
+pub fn button_new_icon(String) -> Obj
+
+pub fn button_new_label(String) -> Obj
+
+pub fn button_set_label(Obj, String) -> Unit
+
+pub fn cairo_arc(Int64, Double, Double, Double) -> Unit
+
+pub fn cairo_draw_text(Int64, Double, Double, String, Double, Double, Double, Double, Double) -> Unit
+
+pub fn cairo_line_to(Int64, Double, Double) -> Unit
+
+pub fn cairo_move_to(Int64, Double, Double) -> Unit
+
+pub fn cairo_rectangle(Int64, Double, Double, Double, Double) -> Unit
+
+pub fn cairo_set_color(Int64, Double, Double, Double, Double) -> Unit
+
+pub fn cairo_set_line_cap(Int64, Int32) -> Unit
+
+pub fn cairo_set_line_join(Int64, Int32) -> Unit
+
+pub fn cairo_set_line_width(Int64, Double) -> Unit
+
+pub fn cairo_text_width(Int64, String, Double) -> Double
+
+pub fn clipboard_set_text(String) -> Unit
+
 pub fn connect_close_request(Obj, (Obj) -> Unit) -> UInt64
 
 pub fn connect_signal(Obj, String, (Obj) -> Unit) -> UInt64
 
+pub fn dialog_new() -> Obj
+
+pub fn dialog_set_title(Obj, String) -> Unit
+
+pub fn editable_get_text(Obj) -> String
+
+pub fn editable_set_text(Obj, String) -> Unit
+
+pub fn entry_set_placeholder(Obj, String) -> Unit
+
+pub fn gget_bool(Obj, String) -> Bool
+
+pub fn gget_int(Obj, String) -> Int32
+
+pub fn gget_str(Obj, String) -> String
+
+pub fn gset_bool(Obj, String, Bool) -> Unit
+
+pub fn gset_double(Obj, String, Double) -> Unit
+
+pub fn gset_int(Obj, String, Int32) -> Unit
+
+pub fn gset_obj(Obj, String, Obj) -> Unit
+
+pub fn gset_str(Obj, String, String) -> Unit
+
 pub fn gtk_application(String) -> Obj
+
+pub fn image_new_icon(String) -> Obj
+
+pub fn init_dispatchers() -> Unit
 
 pub fn install() -> Unit
 
+pub fn label_new(String) -> Obj
+
+pub fn label_set_ellipsize(Obj, Int32) -> Unit
+
+pub fn label_set_max_width_chars(Obj, Int32) -> Unit
+
+pub fn label_set_text(Obj, String) -> Unit
+
+pub fn label_set_wrap(Obj, Bool) -> Unit
+
+pub fn label_set_xalign(Obj, Double) -> Unit
+
+pub fn on_alert_response(Obj, (Int32) -> Unit) -> Unit
+
+pub fn on_close_request(Obj, () -> Unit) -> Unit
+
+pub fn on_draw(Obj, (Int64, Int32, Int32) -> Unit) -> Unit
+
+pub fn on_gesture_pressed(Obj, (Int32, Int32) -> Unit) -> Unit
+
+pub fn on_key_pressed(Obj, (Int32, Int32) -> Bool) -> Unit
+
+pub fn on_listbox_row_activated(Obj, (Int32) -> Unit) -> Unit
+
+pub fn on_listbox_row_selected(Obj, (Int32) -> Unit) -> Unit
+
+pub fn on_signal(Obj, String, (SignalEvent) -> Unit) -> Unit
+
+pub fn on_signal_text(Obj, String, (SignalEvent) -> Unit) -> Unit
+
+pub fn on_value_changed(Obj, () -> Unit) -> Unit
+
+pub fn source_buffer_set_language_for_path(Obj, String) -> Unit
+
+pub fn style_dark() -> Bool
+
 pub fn style_manager_is_dark() -> Bool
 
+pub fn tag_set_bool(Obj, String, Bool) -> Unit
+
+pub fn tag_set_int(Obj, String, Int32) -> Unit
+
+pub fn tag_set_rgb(Obj, String, Double, Double, Double) -> Unit
+
+pub fn tag_set_str(Obj, String, String) -> Unit
+
+pub fn text_view_scroll_to_mark(Obj, Obj, String, Double) -> Unit
+
+pub fn toast_overlay_add_toast(Obj, String) -> Unit
+
+pub fn widget_add_css_class(Obj, String) -> Unit
+
+pub fn widget_grab_focus(Obj) -> Unit
+
+pub fn widget_height(Obj) -> Int32
+
 pub fn widget_is_visible(Obj) -> Bool
+
+pub fn widget_queue_draw(Obj) -> Unit
+
+pub fn widget_set_can_target(Obj, Bool) -> Unit
+
+pub fn widget_set_focusable(Obj, Bool) -> Unit
+
+pub fn widget_set_halign(Obj, Int32) -> Unit
+
+pub fn widget_set_hexpand(Obj, Bool) -> Unit
+
+pub fn widget_set_margin(Obj, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn widget_set_sensitive(Obj, Bool) -> Unit
+
+pub fn widget_set_size_request(Obj, Int32, Int32) -> Unit
+
+pub fn widget_set_tooltip(Obj, String) -> Unit
+
+pub fn widget_set_valign(Obj, Int32) -> Unit
+
+pub fn widget_set_vexpand(Obj, Bool) -> Unit
+
+pub fn widget_set_visible(Obj, Bool) -> Unit
+
+pub fn widget_unparent(Obj) -> Unit
+
+pub fn widget_width(Obj) -> Int32
 
 pub fn window(Obj) -> Obj
 
@@ -42,6 +195,12 @@ pub fn window_set_default_size(Obj, Int32, Int32) -> Unit
 
 pub fn window_set_title(Obj, String) -> Unit
 
+pub fn window_title_new(String, String) -> Obj
+
+pub fn window_title_set_subtitle(Obj, String) -> Unit
+
+pub fn window_title_set_title(Obj, String) -> Unit
+
 // Errors
 
 // Types and methods
@@ -50,6 +209,14 @@ pub impl @external_loop_integration.ExternalEventLoop for GtkMainLoop
 
 #external
 pub type Obj
+
+#derive(@debug.Debug)
+pub(all) struct SignalEvent {
+  id : Int32
+  text : String
+  a : Int32
+  b : Int32
+}
 
 // Type aliases
 

@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/ui/external_editor"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn absolute_path(String, String) -> Result[String, OpenError]
+
+pub fn invocation(Array[String], String) -> (String, Array[String])
+
+pub fn resolve_editor(String?, String?, String?) -> Result[EditorChoice, OpenError]
+
+pub fn shell_parse_argv(String) -> Result[Array[String], String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum EditorChoice {
+  Configured(Array[String])
+  DesktopDefault
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OpenError {
+  MissingFile
+  InvalidPath
+  InvalidEditor(String)
+  Spawn(String)
+  DefaultApp(String)
+}
+pub fn OpenError::message(Self) -> String
+
+// Type aliases
+
+// Traits

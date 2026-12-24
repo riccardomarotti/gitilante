@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/ui/splitting"
+
+import {
+  "moonbitlang/core/hashmap",
+  "moonbitlang/core/hashset",
+  "ric/gitilante/model/diff",
+  "ric/gitilante/ui/folding",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SplitStateStore {
+  documents : @hashmap.HashMap[@folding.DiffDocumentKey, @hashset.HashSet[@folding.HunkFoldKey]]
+}
+pub fn SplitStateStore::SplitStateStore() -> Self
+pub fn SplitStateStore::is_split(Self, @folding.DiffDocumentKey, @folding.HunkFoldKey) -> Bool
+pub fn SplitStateStore::keys(Self, @folding.DiffDocumentKey) -> @hashset.HashSet[@folding.HunkFoldKey]
+pub fn SplitStateStore::prune(Self, @folding.DiffDocumentKey, @diff.Diff) -> Unit
+pub fn SplitStateStore::toggle(Self, @folding.DiffDocumentKey, @folding.HunkFoldKey) -> Unit
+
+// Type aliases
+
+// Traits

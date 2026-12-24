@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/cli"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/git/repository",
+}
+
+// Values
+pub async fn resolve_open_target(String) -> (@repository.Repository, InitialView)
+
+pub async fn resolve_open_target_in(String, String) -> (@repository.Repository, InitialView)
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum InitialView {
+  Repository
+  FileHistory(String)
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,18 @@
+// CLI open-target resolution.
+
+import {
+  "moonbitlang/core/async/fs" @fs,
+  "moonbitlang/core/async/os_error" @os_error,
+  "moonbitlang/core/debug",
+  "moonbitlang/core/env",
+  "ric/gitilante/git/error",
+  "ric/gitilante/git/repository" @repository,
+}
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs" @fs,
+  "moonbitlang/core/debug",
+  "ric/gitilante/cli" @cli,
+  "ric/gitilante/testsupport" @support,
+} for "test"

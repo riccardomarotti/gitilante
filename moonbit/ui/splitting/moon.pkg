@@ -1,0 +1,16 @@
+// Per-document split hunk presentation state.
+
+import {
+  "moonbitlang/core/hashmap" @hashmap,
+  "moonbitlang/core/hashset" @hashset,
+  "ric/gitilante/hunk_split",
+  "ric/gitilante/model/diff" @mdiff,
+  "ric/gitilante/ui/folding" @folding,
+}
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/model/diff" @mdiff,
+  "ric/gitilante/ui/folding" @folding,
+  "ric/gitilante/ui/splitting" @splitting,
+} for "test"

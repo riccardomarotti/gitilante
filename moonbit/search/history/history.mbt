@@ -27,7 +27,7 @@ pub async fn search(
   let hits : @hashmap.HashMap[String, (Int, @mcommit.Commit?)] = @hashmap.HashMap([])
   let resolved : Array[String] = []
   // An object name prefix or an exact ref name resolves through Git.
-  let resolved_oid = @history.resolve_commit(root, query.text)
+  let resolved_oid = @githistory.resolve_commit(root, query.text)
   match resolved_oid {
     Some(oid) => {
       let tier = if is_object_name(query.text) {
@@ -59,7 +59,7 @@ pub async fn search(
     filters.push("--regexp-ignore-case")
   }
   let commits = try {
-    @history.log_filtered(root, filters, @result.search_results_per_provider)
+    @githistory.log_filtered(root, filters, @result.search_results_per_provider)
   } catch {
     _ => []
   }
@@ -72,7 +72,7 @@ pub async fn search(
     author_filters.push("--regexp-ignore-case")
   }
   let commits = try {
-    @history.log_filtered(root, author_filters, @result.search_results_per_provider)
+    @githistory.log_filtered(root, author_filters, @result.search_results_per_provider)
   } catch {
     _ => []
   }
@@ -89,7 +89,7 @@ pub async fn search(
   }
   if !missing.is_empty() {
     let commits = try {
-      @history.commits_by_oid(root, missing)
+      @githistory.commits_by_oid(root, missing)
     } catch {
       _ => []
     }

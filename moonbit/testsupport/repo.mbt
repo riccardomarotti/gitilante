@@ -24,6 +24,13 @@ pub async fn TestRepo::new() -> TestRepo raise {
   repo
 }
 
+///| Creates an empty temporary directory without initializing Git (for
+///| tests that drive `git init` themselves).
+pub async fn TestRepo::new_no_init() -> TestRepo raise {
+  let root = @fs.tmpdir(prefix="gitilante-moonbit-test")
+  { root }
+}
+
 ///| Removes the whole temporary repository.
 pub fn TestRepo::cleanup(self : TestRepo) -> Unit {
   ignore(self)

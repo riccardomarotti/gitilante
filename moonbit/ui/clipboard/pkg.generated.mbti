@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/ui/clipboard"
+
+import {
+  "ric/gitilante/model/commit",
+  "ric/gitilante/model/diff",
+}
+
+// Values
+pub fn commit_info(@commit.Commit) -> String
+
+pub fn diff_text(Bytes) -> Result[String, String]
+
+pub fn payload(CopyAction, String) -> Result[(String, String), String]
+
+// Errors
+
+// Types and methods
+pub(all) enum CopyAction {
+  Path(String)
+  AbsolutePath(String)
+  FileDiff(@diff.FileDiff)
+  HunkDiff(@diff.FileDiff, @diff.Hunk)
+  Text(String)
+  CommitSha(@commit.Commit)
+  CommitInfo(@commit.Commit)
+}
+
+// Type aliases
+
+// Traits

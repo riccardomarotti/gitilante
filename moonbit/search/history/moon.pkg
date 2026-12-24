@@ -2,7 +2,7 @@
 
 import {
   "moonbitlang/core/hashmap" @hashmap,
-  "ric/gitilante/git/history",
+  "ric/gitilante/git/history" @githistory,
   "ric/gitilante/git/repository" @grepo,
   "ric/gitilante/model/commit" @mcommit,
   "ric/gitilante/model/refs" @mrefs,
