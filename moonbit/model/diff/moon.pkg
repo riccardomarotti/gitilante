@@ -1,0 +1,6 @@
+// Unified diff data model shared by the Git backend and the UI.
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
+}

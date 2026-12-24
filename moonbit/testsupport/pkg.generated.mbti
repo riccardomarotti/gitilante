@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/testsupport"
+
+import {
+  "ric/gitilante/model/diff",
+  "ric/gitilante/model/status",
+}
+
+// Values
+pub fn changed_lines(Int32, Array[(String, String)]) -> Bytes
+
+pub fn entry_of(@status.Status, String) -> @status.StatusEntry raise
+
+pub fn file_of(@diff.Diff, String) -> @diff.FileDiff raise
+
+pub fn numbered_lines(Int32) -> Bytes
+
+// Errors
+
+// Types and methods
+pub struct TestRepo {
+  root : String
+}
+pub async fn TestRepo::append(Self, String, Bytes) -> Unit
+pub async fn TestRepo::chmod(Self, String, Int32) -> Unit
+pub fn TestRepo::cleanup(Self) -> Unit
+pub async fn TestRepo::commit_all(Self, String) -> Unit
+pub async fn TestRepo::git(Self, Array[String]) -> String
+pub async fn TestRepo::git_bytes(Self, Array[String]) -> Bytes
+pub async fn TestRepo::git_with_stdin(Self, Array[String], Bytes) -> (Bool, String, String)
+pub fn TestRepo::join(Self, String) -> String
+pub async fn TestRepo::new() -> Self
+pub async fn TestRepo::read(Self, String) -> Bytes
+pub async fn TestRepo::remove(Self, String) -> Unit
+pub async fn TestRepo::staged_diff(Self) -> @diff.Diff
+pub async fn TestRepo::status(Self) -> @status.Status
+pub async fn TestRepo::symlink(Self, String, String) -> Unit
+pub async fn TestRepo::try_git(Self, Array[String]) -> (Bool, String, String)
+pub async fn TestRepo::working_tree_diff(Self) -> @diff.Diff
+pub async fn TestRepo::write(Self, String, Bytes) -> Unit
+
+// Type aliases
+
+// Traits

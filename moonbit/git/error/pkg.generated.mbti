@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/error"
+
+// Values
+pub fn git_error(GitError) -> GitBackendError
+
+pub fn hunk_cannot_be_reverted(String) -> GitBackendError
+
+pub fn invalid_line_selection() -> GitBackendError
+
+pub fn invalid_path(String) -> GitBackendError
+
+pub fn io_error(String) -> GitBackendError
+
+pub fn malformed_output(String, String) -> GitBackendError
+
+pub fn not_a_repository(String) -> GitBackendError
+
+pub fn parse_failure(String) -> ParseFailure
+
+pub fn patch_does_not_apply(String) -> GitBackendError
+
+pub fn path_not_found(String) -> GitBackendError
+
+// Errors
+pub suberror GitBackendError {
+  Git(GitError)
+  Io(String)
+  NotARepository(String)
+  PathNotFound(String)
+  InvalidPath(String)
+  PatchDoesNotApply(String)
+  InvalidLineSelection
+  HunkCannotBeReverted(String)
+  MalformedOutput(String)
+}
+pub fn GitBackendError::message(Self) -> String
+
+pub suberror ParseFailure {
+  ParseFailure(String)
+}
+
+// Types and methods
+pub(all) struct GitError {
+  command : String
+  exit_code : Int32?
+  stderr : String
+}
+pub fn GitError::details(Self) -> String
+
+// Type aliases
+
+// Traits

@@ -14,6 +14,8 @@ pub fn application_activate(Obj) -> Unit
 
 pub fn application_hold(Obj) -> Unit
 
+pub fn application_register(Obj) -> Bool
+
 pub fn application_release(Obj) -> Unit
 
 pub fn connect_close_request(Obj, (Obj) -> Unit) -> UInt64
@@ -26,9 +28,13 @@ pub fn install() -> Unit
 
 pub fn style_manager_is_dark() -> Bool
 
+pub fn widget_is_visible(Obj) -> Bool
+
 pub fn window(Obj) -> Obj
 
 pub fn window_close(Obj) -> Unit
+
+pub fn window_is_active(Obj) -> Bool
 
 pub fn window_present(Obj) -> Unit
 
@@ -42,7 +48,8 @@ pub fn window_set_title(Obj, String) -> Unit
 type GtkMainLoop
 pub impl @external_loop_integration.ExternalEventLoop for GtkMainLoop
 
-type Obj
+#external
+pub type Obj
 
 // Type aliases
 

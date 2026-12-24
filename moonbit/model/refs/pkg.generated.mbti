@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/model/refs"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct CommitRef {
+  name : String
+  kind : RefKind
+}
+
+pub(all) struct HeadRef {
+  oid : String
+  branch : String?
+}
+
+#derive(Eq)
+pub(all) enum RefKind {
+  LocalBranch
+  RemoteBranch
+}
+pub fn RefKind::rank(Self) -> Int32
+
+// Type aliases
+
+// Traits

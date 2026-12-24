@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/status"
+
+// Values
+pub fn parse(Bytes) -> Result[@ric/gitilante/model/status.Status, String]
+
+pub async fn status(String) -> @ric/gitilante/model/status.Status
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

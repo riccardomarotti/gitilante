@@ -1,0 +1,107 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/model/status"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct BranchInfo {
+  mut oid : String?
+  mut head : Head
+  mut upstream : String?
+  mut ahead : Int32?
+  mut behind : Int32?
+}
+pub fn BranchInfo::BranchInfo() -> Self
+
+#derive(Eq)
+pub(all) enum ChangeKind {
+  Unmodified
+  Modified
+  TypeChanged
+  Added
+  Deleted
+  Renamed
+  Copied
+}
+pub fn ChangeKind::from_byte(Byte) -> Result[Self, String]
+
+#derive(Eq)
+pub(all) struct ConflictStage {
+  mode : Int32?
+  oid : String?
+}
+pub fn ConflictStage::ConflictStage() -> Self
+pub fn ConflictStage::is_absent(Self) -> Bool
+
+#derive(Eq)
+pub(all) enum Head {
+  Unknown
+  Detached
+  Branch(String)
+}
+
+pub(all) struct Status {
+  branch : BranchInfo
+  entries : Array[StatusEntry]
+}
+pub fn Status::Status() -> Self
+pub fn Status::staged_entries(Self) -> Array[StatusEntry]
+pub fn Status::unmerged_entries(Self) -> Array[StatusEntry]
+pub fn Status::unstaged_entries(Self) -> Array[StatusEntry]
+pub fn Status::untracked_entries(Self) -> Array[StatusEntry]
+
+pub(all) struct StatusEntry {
+  path : String
+  orig_path : String?
+  kind : StatusEntryKind
+}
+pub fn StatusEntry::is_ignored(Self) -> Bool
+pub fn StatusEntry::is_staged(Self) -> Bool
+pub fn StatusEntry::is_unmerged(Self) -> Bool
+pub fn StatusEntry::is_unstaged(Self) -> Bool
+pub fn StatusEntry::is_untracked(Self) -> Bool
+pub fn StatusEntry::staged_change(Self) -> ChangeKind?
+pub fn StatusEntry::unmerged(Self) -> UnmergedInfo?
+pub fn StatusEntry::unstaged_change(Self) -> ChangeKind?
+
+pub(all) enum StatusEntryKind {
+  Tracked(index~ : ChangeKind, worktree~ : ChangeKind)
+  Unmerged(UnmergedInfo)
+  Untracked
+  Ignored
+}
+
+#derive(Eq)
+pub(all) enum SubmoduleState {
+  NotSubmodule
+  Submodule(commit~ : Byte, tracked~ : Byte, untracked~ : Byte)
+}
+
+#derive(Eq)
+pub(all) enum UnmergedCode {
+  BothModified
+  BothAdded
+  AddedByUs
+  AddedByThem
+  DeletedByUs
+  DeletedByThem
+  BothDeleted
+}
+pub fn UnmergedCode::as_xy(Self) -> String
+pub fn UnmergedCode::from_xy(String) -> Result[Self, String]
+
+pub(all) struct UnmergedInfo {
+  code : UnmergedCode
+  submodule : SubmoduleState
+  base : ConflictStage
+  stage2 : ConflictStage
+  stage3 : ConflictStage
+  worktree_mode : Int32?
+}
+pub fn UnmergedInfo::UnmergedInfo(UnmergedCode, SubmoduleState, ConflictStage, ConflictStage, ConflictStage, Int32?) -> Self
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,5 @@
+// Error types shared by the Git backend.
+
+import {
+  "moonbitlang/core/builtin",
+}

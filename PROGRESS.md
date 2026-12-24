@@ -1,6 +1,6 @@
 # Gitilante MoonBit Port — Progress
 
-Status: **Phase 0 in progress**
+Status: **Phase 1 in progress (models, git backend parsers done)**
 
 ## Completed
 
@@ -51,4 +51,23 @@ Status: **Phase 0 in progress**
 
 ## Verification results
 
-- (none yet)
+- Phase 0 (FFI + event loop): window shows and reports active/visible while
+  the main coroutine parks in `@async.sleep`; GTK is pumped from the async
+  runtime's `poll`. Clean exit verified.
+- git/status parser: 15/15 unit tests ported from the Rust inline tests pass.
+- git/diff parser: 16/16 unit tests ported from the Rust inline tests pass.
+
+## Git backend porting state
+
+- [x] model/diff, model/status, model/commit, model/refs (pub(all) structs,
+      mirroring the public Rust fields; paths as Strings, diff content as Bytes)
+- [x] git/error (suberror GitBackendError + factory functions; suberror
+      variants are only constructible in their own package, and the async
+      stack raises generic Error, so the backend uses bare `raise`)
+- [x] git/command (async @process.run wrapper; stdin feeding via
+      write_to_process + task group)
+- [x] git/diff (full unified diff parser + status parsing with porcelain v2)
+- [x] git/status
+- [ ] git/history, git/refs, git/files, git/grep, git/patch, git/repository
+- [ ] cli
+- [ ] testsupport TestRepo: compiles; used by integration tests next

@@ -1,0 +1,79 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/model/diff"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct Diff {
+  files : Array[FileDiff]
+}
+pub fn Diff::Diff() -> Self
+pub fn Diff::is_empty(Self) -> Bool
+
+pub(all) struct DiffLine {
+  kind : DiffLineKind
+  content : Bytes
+  intraline : Array[IntralineSpan]
+}
+pub fn DiffLine::text(Self) -> String
+
+#derive(Eq)
+pub(all) enum DiffLineKind {
+  Context
+  Addition
+  Deletion
+  NoNewlineMarker
+}
+
+pub(all) struct DiffStats {
+  mut additions : Int32
+  mut deletions : Int32
+}
+pub fn DiffStats::DiffStats() -> Self
+
+pub(all) struct FileDiff {
+  header : Bytes
+  metadata : Array[Bytes]
+  mut old_path : String?
+  mut new_path : String?
+  mut status : FileStatus
+  mut binary : Bool
+  hunks : Array[Hunk]
+}
+pub fn FileDiff::header_text(Self) -> String
+pub fn FileDiff::path(Self) -> String?
+pub fn FileDiff::stats(Self) -> DiffStats
+
+#derive(Eq)
+pub(all) enum FileStatus {
+  Modified
+  Added
+  Deleted
+  Renamed
+  Copied
+  ModeChanged
+}
+
+pub(all) struct Hunk {
+  old_start : Int32
+  old_count : Int32
+  new_start : Int32
+  new_count : Int32
+  header : Bytes
+  lines : Array[DiffLine]
+}
+pub fn Hunk::header_text(Self) -> String
+pub fn Hunk::stats(Self) -> DiffStats
+
+#derive(Eq)
+pub(all) struct IntralineSpan {
+  start : Int32
+  end : Int32
+}
+pub fn IntralineSpan::IntralineSpan(Int32, Int32) -> Self
+
+// Type aliases
+
+// Traits

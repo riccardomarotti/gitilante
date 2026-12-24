@@ -1,0 +1,13 @@
+// `git diff` execution and unified diff parsing.
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/command" @command,
+  "ric/gitilante/git/error",
+  "ric/gitilante/model/diff" @model,
+}
+
+import {
+  "ric/gitilante/git/diff" @diff,
+  "ric/gitilante/model/diff" @m,
+} for "test"

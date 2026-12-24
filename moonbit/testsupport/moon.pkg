@@ -1,0 +1,15 @@
+// Shared helpers for backend tests running against real `git` repositories.
+
+import {
+  "moonbitlang/core/async/fs" @fs,
+  "moonbitlang/core/async/process" @process,
+  "moonbitlang/core/async" @async,
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "moonbitlang/core/ref",
+  "moonbitlang/core/string",
+  "moonbitlang/core/string" @stringbuf,
+  "ric/gitilante/git/diff",
+  "ric/gitilante/git/status",
+  "ric/gitilante/model/diff" @mdiff,
+  "ric/gitilante/model/status" @mstatus,
+}

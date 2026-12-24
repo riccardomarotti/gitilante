@@ -1,0 +1,15 @@
+// `git status` execution and parsing.
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/command" @command,
+  "ric/gitilante/git/error",
+  "ric/gitilante/model/status" @m,
+}
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/status" @status,
+  "ric/gitilante/model/status" @m,
+} for "test"

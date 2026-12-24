@@ -1,0 +1,9 @@
+// Thin wrapper around the system `git` executable.
+
+import {
+  "moonbitlang/core/async" @async,
+  "moonbitlang/core/async/process" @process,
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "moonbitlang/core/ref",
+  "ric/gitilante/git/error",
+}

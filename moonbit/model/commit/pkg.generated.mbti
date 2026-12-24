@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/model/commit"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct Commit {
+  oid : String
+  parents : Array[String]
+  author_name : String
+  author_email : String
+  author_time : Int64
+  subject : String
+}
+pub fn Commit::short_oid(Self) -> String
+
+// Type aliases
+
+// Traits

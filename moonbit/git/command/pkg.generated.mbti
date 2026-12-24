@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/command"
+
+// Values
+pub async fn run(String, Array[String]) -> GitOutput
+
+pub async fn run_with_stdin(String, Array[String], Bytes?) -> GitOutput
+
+// Errors
+
+// Types and methods
+pub struct GitOutput {
+  stdout : Bytes
+  stderr : Bytes
+}
+
+// Type aliases
+
+// Traits
