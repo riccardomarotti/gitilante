@@ -1,0 +1,15 @@
+// Pure presentation-time splitting of ordinary Git hunks.
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/model/diff" @mdiff,
+}
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/patch" @patch,
+  "ric/gitilante/hunk_split" @split,
+  "ric/gitilante/model/diff" @m,
+  "ric/gitilante/testsupport" @support,
+} for "test"

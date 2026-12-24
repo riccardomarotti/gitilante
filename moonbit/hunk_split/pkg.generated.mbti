@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/hunk_split"
+
+import {
+  "ric/gitilante/model/diff",
+}
+
+// Values
+pub fn can_split(@diff.FileDiff, @diff.Hunk) -> Bool
+
+pub fn split(@diff.FileDiff, @diff.Hunk) -> Array[SplitPart]?
+
+pub let split_context : Int32
+
+// Errors
+
+// Types and methods
+pub(all) struct SplitPart {
+  hunk : @diff.Hunk
+  source_start : Int32
+  source_end : Int32
+  index : Int32
+  total : Int32
+}
+
+// Type aliases
+
+// Traits

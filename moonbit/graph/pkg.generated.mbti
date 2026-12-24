@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/graph"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/model/commit",
+}
+
+// Values
+pub fn layout_commits(Array[@commit.Commit]) -> HistoryGraph
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct GraphEdge {
+  from : GraphPoint
+  to : GraphPoint
+  color_slot : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GraphNode {
+  lane : Int32
+  color_slot : Int32
+  kind : GraphNodeKind
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GraphNodeKind {
+  Normal
+  Merge
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GraphPoint {
+  Top(Int32)
+  Node
+  Bottom(Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GraphRow {
+  oid : String
+  node : GraphNode
+  edges : Array[GraphEdge]
+  lane_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HistoryGraph {
+  rows : Array[GraphRow]
+  max_lanes : Int32
+}
+
+// Type aliases
+
+// Traits

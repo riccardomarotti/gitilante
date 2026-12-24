@@ -1,6 +1,6 @@
 # Gitilante MoonBit Port — Progress
 
-Status: **Phase 1 backend + integration tests complete (170/170); Phase 2 graph/hunk_split next**
+Status: **Phases 0-2 complete (197/197 tests); Phase 3 conflict logic next**
 
 ## Completed
 
@@ -89,4 +89,7 @@ Status: **Phase 1 backend + integration tests complete (170/170); Phase 2 graph/
       file_history (5). Full suite: 170/170.
       Remaining: tests/conflict.rs (with Phase 3), tests/graph.rs (with the
       graph package), tests/search.rs (with Phase 4).
+- [x] graph (Phase 2): lane layout, 10 unit + 7 integration tests
+- [x] hunk_split (Phase 2): split with SPLIT_CONTEXT context windows,
+      4 unit + 6 integration tests
 - [ ] cli (arg parsing + open-target resolution)

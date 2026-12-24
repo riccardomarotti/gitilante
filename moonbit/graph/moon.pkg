@@ -1,0 +1,16 @@
+// Pure commit-graph layout for the History.
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "ric/gitilante/model/commit" @mcommit,
+}
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/debug",
+  "ric/gitilante/graph" @graph,
+  "ric/gitilante/model/commit" @mcommit,
+  "ric/gitilante/model/refs" @mrefs,
+  "ric/gitilante/testsupport" @support,
+} for "test"
