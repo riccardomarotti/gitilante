@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/refs"
+
+import {
+  "moonbitlang/core/hashmap",
+}
+
+// Values
+pub async fn commit_refs(String) -> @hashmap.HashMap[String, Array[@ric/gitilante/model/refs.CommitRef]]
+
+pub async fn head(String) -> @ric/gitilante/model/refs.HeadRef?
+
+pub fn parse(Bytes) -> Result[Array[(String, @ric/gitilante/model/refs.CommitRef)], String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

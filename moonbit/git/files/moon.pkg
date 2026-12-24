@@ -1,0 +1,10 @@
+// `git ls-files` for the Files search scope.
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/command" @command,
+}
+
+import {
+  "ric/gitilante/git/files" @files,
+} for "test"

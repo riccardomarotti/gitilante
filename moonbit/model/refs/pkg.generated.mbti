@@ -1,11 +1,16 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "ric/gitilante/model/refs"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct CommitRef {
   name : String
   kind : RefKind
@@ -16,7 +21,7 @@ pub(all) struct HeadRef {
   branch : String?
 }
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) enum RefKind {
   LocalBranch
   RemoteBranch

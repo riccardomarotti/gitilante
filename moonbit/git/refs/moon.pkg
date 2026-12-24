@@ -1,0 +1,15 @@
+// `git for-each-ref` and HEAD resolution.
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "moonbitlang/core/hashmap" @hashmap,
+  "ric/gitilante/git/command" @command,
+  "ric/gitilante/git/error",
+  "ric/gitilante/model/refs" @m,
+}
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/refs" @refs,
+  "ric/gitilante/model/refs" @m,
+} for "test"

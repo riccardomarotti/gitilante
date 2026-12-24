@@ -1,0 +1,17 @@
+// Patch reconstruction and application.
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/command" @command,
+  "ric/gitilante/git/error",
+  "ric/gitilante/model/diff" @mdiff,
+}
+
+import {
+  "moonbitlang/core/buffer",
+  "ric/gitilante/git/diff",
+  "ric/gitilante/git/patch" @patch,
+  "ric/gitilante/model/diff" @m,
+} for "test"

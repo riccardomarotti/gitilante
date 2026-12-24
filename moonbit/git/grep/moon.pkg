@@ -1,0 +1,12 @@
+// `git grep` for the Contents search scope.
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/command" @command,
+  "ric/gitilante/git/error",
+}
+
+import {
+  "ric/gitilante/git/grep" @grep,
+} for "test"

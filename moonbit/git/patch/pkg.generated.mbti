@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/patch"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/model/diff",
+}
+
+// Values
+pub async fn apply(String, Bytes, ApplyTarget, Bool) -> Unit
+
+pub fn file_patch(@diff.FileDiff) -> Bytes
+
+pub fn selected_lines_patch(@diff.FileDiff, @diff.Hunk, Array[Int32]) -> Bytes raise
+
+pub fn selected_lines_patch_for_direction(@diff.FileDiff, @diff.Hunk, Array[Int32], Bool) -> Bytes raise
+
+pub fn single_hunk_patch(@diff.FileDiff, @diff.Hunk) -> Bytes
+
+pub fn supports_selected_lines(@diff.FileDiff, @diff.Hunk) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ApplyTarget {
+  Index
+  WorkTree
+}
+
+// Type aliases
+
+// Traits

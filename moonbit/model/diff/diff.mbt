@@ -134,12 +134,12 @@ pub fn DiffStats::DiffStats() -> DiffStats {
 /// Offsets are character offsets (Unicode scalar values) into the line's
 /// display text and always fall on character boundaries, never inside a
 /// grapheme cluster (DIFF.md sections 13 and 14).
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) struct IntralineSpan {
   /// First changed character, included.
   start : Int
   /// Character after the last changed one.
-  end : Int
+  mut end : Int
 }
 
 pub fn IntralineSpan::IntralineSpan(start : Int, end : Int) -> IntralineSpan {
@@ -169,7 +169,7 @@ pub(all) struct DiffLine {
   /// Changed parts of this line, for the renderer (DIFF.md sections 13
   /// and 32): purely derived visual metadata, computed once when the diff
   /// is loaded and never used to rebuild patches.
-  intraline : Array[IntralineSpan]
+  mut intraline : Array[IntralineSpan]
 }
 
 ///| Display form of the line content.

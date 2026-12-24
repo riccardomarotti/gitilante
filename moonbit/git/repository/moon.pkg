@@ -1,0 +1,19 @@
+// Repository discovery and high-level operations.
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "moonbitlang/core/hashmap" @hashmap,
+  "ric/gitilante/git/command" @command,
+  "ric/gitilante/git/diff",
+  "ric/gitilante/git/error",
+  "ric/gitilante/git/files",
+  "ric/gitilante/git/history",
+  "ric/gitilante/git/patch",
+  "ric/gitilante/git/refs",
+  "ric/gitilante/git/status",
+  "ric/gitilante/intraline",
+  "ric/gitilante/model/commit" @mcommit,
+  "ric/gitilante/model/diff" @mdiff,
+  "ric/gitilante/model/refs" @mrefs,
+  "ric/gitilante/model/status" @mstatus,
+}

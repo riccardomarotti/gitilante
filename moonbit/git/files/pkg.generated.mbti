@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/files"
+
+// Values
+pub fn parse(Bytes) -> Array[String]
+
+pub async fn untracked_files(String) -> Array[String]
+
+pub async fn working_tree_files(String) -> Array[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

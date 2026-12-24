@@ -8,7 +8,7 @@
 ///| neutralize colors, external diff drivers and textconv, pin the `a/`-`b/`
 ///| path prefixes and force C-style path quoting so pathnames stay parseable
 ///| line by line.
-let stable_diff_flags : Array[String] = [
+let the_stable_diff_flags : Array[String] = [
   "--no-color",
   "--no-ext-diff",
   "--no-textconv",
@@ -17,9 +17,15 @@ let stable_diff_flags : Array[String] = [
   "--submodule=short",
 ]
 
+///| The pinned diff format flags, for callers building their own
+///| `git diff` / `git show` command lines.
+pub fn stable_diff_flags() -> Array[String] {
+  the_stable_diff_flags.copy()
+}
+
 ///| Arguments of `git diff` with the pinned output format.
 fn diff_args() -> Array[String] {
-  ["-c", "core.quotePath=true", "diff", ..stable_diff_flags.copy()]
+  ["-c", "core.quotePath=true", "diff", ..the_stable_diff_flags.copy()]
 }
 
 ///| @model.Diff of the working tree against the index (unstaged changes).

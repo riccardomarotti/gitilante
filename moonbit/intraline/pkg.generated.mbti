@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/intraline"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/model/diff",
+}
+
+// Values
+pub fn analyze_change_block(Array[String], Array[String]) -> ChangeBlockIntraline
+
+pub fn analyze_diff(@diff.Diff) -> @diff.Diff
+
+pub fn analyze_hunk(@diff.Hunk) -> Unit
+
+pub fn line_similarity(String, String) -> Double
+
+pub let max_change_block_lines : Int32
+
+pub let max_intraline_line_length : Int32
+
+pub let max_refine_units : Int32
+
+pub let max_tokens : Int32
+
+pub let min_pair_similarity : Double
+
+pub fn pair_lines(Array[String], Array[String]) -> Array[LinePair]
+
+pub fn string_intraline(String, String) -> IntralineSpans
+
+// Errors
+
+// Types and methods
+pub(all) struct ChangeBlockIntraline {
+  removed : Array[Array[@diff.IntralineSpan]]
+  added : Array[Array[@diff.IntralineSpan]]
+}
+
+pub(all) struct IntralineSpans {
+  old : Array[@diff.IntralineSpan]
+  new : Array[@diff.IntralineSpan]
+}
+pub fn IntralineSpans::IntralineSpans() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LinePair {
+  removed : Int32
+  added : Int32
+}
+
+// Type aliases
+
+// Traits

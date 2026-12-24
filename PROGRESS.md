@@ -1,6 +1,6 @@
 # Gitilante MoonBit Port — Progress
 
-Status: **Phase 1 in progress (models, git backend parsers done)**
+Status: **Phase 1 nearly done: git backend + intraline complete; integration tests next**
 
 ## Completed
 
@@ -56,6 +56,11 @@ Status: **Phase 1 in progress (models, git backend parsers done)**
   runtime's `poll`. Clean exit verified.
 - git/status parser: 15/15 unit tests ported from the Rust inline tests pass.
 - git/diff parser: 16/16 unit tests ported from the Rust inline tests pass.
+- git/refs: 4/4, git/files: 2/2, git/grep: 5/5, git/history: 4/4,
+  git/patch: 2/2, intraline: 33/33. Full workspace: 81/81 tests pass.
+- Note: String::substring indexes UTF-16 code units, but intraline offsets
+  are Unicode scalar indices; char-based slicing helpers were added
+  (matters only for astral characters such as emoji).
 
 ## Git backend porting state
 
@@ -67,7 +72,11 @@ Status: **Phase 1 in progress (models, git backend parsers done)**
 - [x] git/command (async @process.run wrapper; stdin feeding via
       write_to_process + task group)
 - [x] git/diff (full unified diff parser + status parsing with porcelain v2)
-- [x] git/status
-- [ ] git/history, git/refs, git/files, git/grep, git/patch, git/repository
+- [x] git/status (15 unit tests)
+- [x] git/refs (4), git/files (2), git/grep (5), git/history (4), git/patch (2)
+- [x] git/repository (orchestrator; conflict operations deferred to Phase 3)
+- [x] intraline (Phase 2 pulled forward; 33 unit tests)
+- [ ] git/conflict + conflict/* (Phase 3), then repository conflict ops
 - [ ] cli
-- [ ] testsupport TestRepo: compiles; used by integration tests next
+- [x] testsupport TestRepo
+- [ ] integration tests (tests/*.rs port)

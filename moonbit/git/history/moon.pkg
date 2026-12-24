@@ -1,0 +1,15 @@
+// `git log` and `git show` for the History view.
+
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/git/command" @command,
+  "ric/gitilante/git/diff",
+  "ric/gitilante/git/error",
+  "ric/gitilante/git/refs",
+  "ric/gitilante/model/commit" @mcommit,
+  "ric/gitilante/model/diff" @mdiff,
+}
+
+import {
+  "ric/gitilante/git/history" @history,
+} for "test"

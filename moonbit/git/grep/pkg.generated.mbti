@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/grep"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub async fn grep(String, String, Bool, Bool) -> Array[GrepMatch]
+
+pub fn parse(Bytes) -> Result[Array[GrepMatch], String]
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub struct GrepMatch {
+  path : String
+  line_number : Int32
+  column : Int32
+  text : String
+}
+
+// Type aliases
+
+// Traits

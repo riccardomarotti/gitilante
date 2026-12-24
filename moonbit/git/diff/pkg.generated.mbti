@@ -4,6 +4,8 @@ package "ric/gitilante/git/diff"
 // Values
 pub fn parse(Bytes) -> Result[@ric/gitilante/model/diff.Diff, String]
 
+pub fn stable_diff_flags() -> Array[String]
+
 pub async fn staged_diff(String) -> @ric/gitilante/model/diff.Diff
 
 pub async fn working_tree_diff(String) -> @ric/gitilante/model/diff.Diff

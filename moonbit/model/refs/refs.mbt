@@ -1,7 +1,7 @@
 // Commit refs and HEAD model (BRANCH.md sections 9-11).
 
 ///| Kind of ref pointing at a commit.
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) enum RefKind {
   /// A local branch under `refs/heads`.
   LocalBranch
@@ -19,6 +19,7 @@ pub fn RefKind::rank(self : RefKind) -> Int {
 
 ///| A ref pointing at a commit, shown as a badge in the History
 ///| (BRANCH.md section 39).
+#derive(Eq, @debug.Debug)
 pub(all) struct CommitRef {
   /// Display name: `main` for a local branch, `origin/main` for a remote one.
   name : String

@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/git/history"
+
+import {
+  "ric/gitilante/model/commit",
+  "ric/gitilante/model/diff",
+}
+
+// Values
+pub async fn commit_diff(String, String) -> @diff.Diff
+
+pub async fn commits_by_oid(String, Array[String]) -> Array[@commit.Commit]
+
+pub async fn file_history(String, String, Int32, Int32) -> Array[FileHistoryEntry]
+
+pub async fn history(String, Int32, Int32) -> Array[@commit.Commit]
+
+pub async fn log_filtered(String, Array[String], Int32) -> Array[@commit.Commit]
+
+pub fn parse(Bytes) -> Result[Array[@commit.Commit], String]
+
+pub fn parse_file_history(Bytes) -> Result[Array[FileHistoryEntry], String]
+
+pub async fn resolve_commit(String, String) -> String?
+
+// Errors
+
+// Types and methods
+pub struct FileHistoryEntry {
+  commit : @commit.Commit
+  paths : Array[String]
+}
+
+// Type aliases
+
+// Traits

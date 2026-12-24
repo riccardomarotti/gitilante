@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "ric/gitilante/model/diff"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
 
 // Errors
@@ -15,11 +19,11 @@ pub fn Diff::is_empty(Self) -> Bool
 pub(all) struct DiffLine {
   kind : DiffLineKind
   content : Bytes
-  intraline : Array[IntralineSpan]
+  mut intraline : Array[IntralineSpan]
 }
 pub fn DiffLine::text(Self) -> String
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) enum DiffLineKind {
   Context
   Addition
@@ -46,7 +50,7 @@ pub fn FileDiff::header_text(Self) -> String
 pub fn FileDiff::path(Self) -> String?
 pub fn FileDiff::stats(Self) -> DiffStats
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) enum FileStatus {
   Modified
   Added
@@ -70,7 +74,7 @@ pub fn Hunk::stats(Self) -> DiffStats
 #derive(Eq)
 pub(all) struct IntralineSpan {
   start : Int32
-  end : Int32
+  mut end : Int32
 }
 pub fn IntralineSpan::IntralineSpan(Int32, Int32) -> Self
 

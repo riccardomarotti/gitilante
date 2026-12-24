@@ -1,0 +1,16 @@
+// Intraline (inline) diff analysis: purely visual changed-part detection.
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf16",
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "ric/gitilante/model/diff" @mdiff,
+}
+
+import {
+  "ric/gitilante/intraline" @intraline,
+  "ric/gitilante/model/diff" @mdiff,
+  "moonbitlang/core/buffer" @buffer,
+  "moonbitlang/core/encoding/utf16" @utf16,
+} for "test"

@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "ric/gitilante/model/status"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
 
 // Errors
@@ -15,7 +19,7 @@ pub(all) struct BranchInfo {
 }
 pub fn BranchInfo::BranchInfo() -> Self
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) enum ChangeKind {
   Unmodified
   Modified
@@ -27,7 +31,7 @@ pub(all) enum ChangeKind {
 }
 pub fn ChangeKind::from_byte(Byte) -> Result[Self, String]
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) struct ConflictStage {
   mode : Int32?
   oid : String?
@@ -35,7 +39,7 @@ pub(all) struct ConflictStage {
 pub fn ConflictStage::ConflictStage() -> Self
 pub fn ConflictStage::is_absent(Self) -> Bool
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) enum Head {
   Unknown
   Detached
@@ -73,13 +77,13 @@ pub(all) enum StatusEntryKind {
   Ignored
 }
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) enum SubmoduleState {
   NotSubmodule
   Submodule(commit~ : Byte, tracked~ : Byte, untracked~ : Byte)
 }
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) enum UnmergedCode {
   BothModified
   BothAdded
