@@ -266,7 +266,7 @@ extern "C" fn listbox_append_ext(handle : Obj, row : Obj) -> Unit = "gitilante_l
 #borrow(handle, row)
 extern "C" fn listbox_remove_ext(handle : Obj, row : Obj) -> Unit = "gitilante_listbox_remove"
 #borrow(handle)
-extern "C" fn listbox_row_at_index_ext(handle : Obj, index : Int) -> Obj? = "gitilante_listbox_row_at_index"
+extern "C" fn listbox_row_at_index_ext(handle : Obj, index : Int) -> Obj = "gitilante_listbox_row_at_index"
 #borrow(handle)
 extern "C" fn listbox_row_count_ext(handle : Obj) -> Int = "gitilante_listbox_row_count"
 #borrow(handle)
@@ -474,7 +474,7 @@ extern "C" fn toast_overlay_new_ext() -> Obj = "gitilante_toast_overlay_new"
 #borrow(handle, child)
 extern "C" fn toast_overlay_set_child_ext(handle : Obj, child : Obj) -> Unit = "gitilante_toast_overlay_set_child"
 #borrow(handle, message)
-extern "C" fn toast_overlay_add_toast_ext(handle : Obj, message : Bytes) -> Unit = "gitilante_toast_overlay_add_toast"
+extern "C" fn toast_overlay_add_toast_ext(handle : Obj, message : Bytes, timeout_seconds : Int) -> Unit = "gitilante_toast_overlay_add_toast"
 extern "C" fn gesture_click_new_ext() -> Obj = "gitilante_gesture_click_new"
 #borrow(handle)
 extern "C" fn gesture_set_button_ext(handle : Obj, button : Int) -> Unit = "gitilante_gesture_set_button"
@@ -521,8 +521,8 @@ pub fn window_title_set_subtitle(handle : Obj, subtitle : String) -> Unit {
   window_title_set_subtitle_ext(handle, to_cstr(subtitle))
 }
 
-pub fn toast_overlay_add_toast(handle : Obj, message : String) -> Unit {
-  toast_overlay_add_toast_ext(handle, to_cstr(message))
+pub fn toast_overlay_add_toast(handle : Obj, message : String, timeout_seconds : Int) -> Unit {
+  toast_overlay_add_toast_ext(handle, to_cstr(message), timeout_seconds)
 }
 
 pub fn clipboard_set_text(text : String) -> Unit {
@@ -588,4 +588,761 @@ pub fn cairo_draw_text(cr : Int64, x : Double, y : Double, text : String, size :
 
 pub fn cairo_text_width(cr : Int64, text : String, size : Double) -> Double {
   cairo_text_width_ext(cr, to_cstr(text), size)
+}
+// --- Phase 6 additions ---
+
+#borrow(handle)
+extern "C" fn widget_set_width_request_ext(handle : Obj, width : Int) -> Unit = "gitilante_widget_set_width_request"
+#borrow(handle)
+extern "C" fn label_set_selectable_ext(handle : Obj, selectable : Bool) -> Unit = "gitilante_label_set_selectable"
+#borrow(handle)
+extern "C" fn button_set_has_frame_ext(handle : Obj, frame : Bool) -> Unit = "gitilante_button_set_has_frame"
+#borrow(label)
+extern "C" fn toggle_button_new_label_ext(label : Bytes) -> Obj = "gitilante_toggle_button_new_label"
+#borrow(handle, other)
+extern "C" fn toggle_button_set_group_ext(handle : Obj, other : Obj) -> Unit = "gitilante_toggle_button_set_group"
+#borrow(handle)
+extern "C" fn toggle_button_set_active_ext(handle : Obj, active : Bool) -> Unit = "gitilante_toggle_button_set_active"
+#borrow(handle)
+extern "C" fn toggle_button_get_active_ext(handle : Obj) -> Bool = "gitilante_toggle_button_get_active"
+extern "C" fn flow_box_new_ext() -> Obj = "gitilante_flow_box_new"
+#borrow(handle)
+extern "C" fn flow_box_set_column_mode_ext(handle : Obj) -> Unit = "gitilante_flow_box_set_column_mode"
+#borrow(handle, child)
+extern "C" fn flow_box_insert_ext(handle : Obj, child : Obj, position : Int) -> Unit = "gitilante_flow_box_insert"
+#borrow(handle)
+extern "C" fn flow_box_is_empty_ext(handle : Obj) -> Bool = "gitilante_flow_box_is_empty"
+extern "C" fn overlay_new_ext() -> Obj = "gitilante_overlay_new"
+#borrow(handle, child)
+extern "C" fn overlay_set_child_ext(handle : Obj, child : Obj) -> Unit = "gitilante_overlay_set_child"
+#borrow(handle, child)
+extern "C" fn overlay_add_overlay_ext(handle : Obj, child : Obj) -> Unit = "gitilante_overlay_add_overlay"
+#borrow(handle, row)
+extern "C" fn listbox_select_row_ext(handle : Obj, row : Obj) -> Unit = "gitilante_listbox_select_row"
+#borrow(handle)
+extern "C" fn listbox_get_selected_row_ext(handle : Obj) -> Obj = "gitilante_listbox_get_selected_row"
+#borrow(handle)
+extern "C" fn listbox_row_get_index_ext(handle : Obj) -> Int = "gitilante_listbox_row_get_index"
+#borrow(handle)
+extern "C" fn listbox_row_set_activatable_ext(handle : Obj, activatable : Bool) -> Unit = "gitilante_listbox_row_set_activatable"
+#borrow(handle)
+extern "C" fn listbox_row_set_selectable_ext(handle : Obj, selectable : Bool) -> Unit = "gitilante_listbox_row_set_selectable"
+#borrow(handle)
+extern "C" fn adjustment_get_page_size_ext(handle : Obj) -> Double = "gitilante_adjustment_get_page_size"
+#borrow(handle)
+extern "C" fn adjustment_get_lower_ext(handle : Obj) -> Double = "gitilante_adjustment_get_lower"
+#borrow(handle)
+extern "C" fn adjustment_set_value_ext(handle : Obj, value : Double) -> Unit = "gitilante_adjustment_set_value"
+#borrow(handle)
+extern "C" fn listbox_row_y_ext(handle : Obj, index : Int) -> Double = "gitilante_listbox_row_y"
+#borrow(handle)
+extern "C" fn listbox_row_height_ext(handle : Obj, index : Int) -> Double = "gitilante_listbox_row_height"
+#borrow(handle)
+extern "C" fn buffer_connect_mark_set_ext(handle : Obj, id : Int) -> Unit = "gitilante_buffer_connect_mark_set"
+#borrow(handle)
+extern "C" fn buffer_has_selection_ext(handle : Obj) -> Bool = "gitilante_buffer_has_selection"
+#borrow(handle)
+extern "C" fn buffer_selection_start_line_ext(handle : Obj) -> Int = "gitilante_buffer_selection_start_line"
+#borrow(handle)
+extern "C" fn buffer_selection_end_line_ext(handle : Obj) -> Int = "gitilante_buffer_selection_end_line"
+#borrow(handle)
+extern "C" fn buffer_selection_end_line_offset_ext(handle : Obj) -> Int = "gitilante_buffer_selection_end_line_offset"
+#borrow(handle, tag)
+extern "C" fn buffer_apply_tag_line_range_ext(handle : Obj, tag : Obj, line : Int, start : Int, end : Int) -> Unit = "gitilante_buffer_apply_tag_line_range"
+#borrow(handle)
+extern "C" fn buffer_create_tag_anon_ext(handle : Obj) -> Obj = "gitilante_buffer_create_tag_anon"
+#borrow(view_handle, scrolled_handle, buffer_handle)
+extern "C" fn reveal_offset_ext(view_handle : Obj, scrolled_handle : Obj, buffer_handle : Obj, line : Int, char_offset : Int) -> Unit = "gitilante_reveal_offset"
+#borrow(handle)
+extern "C" fn gesture_connect_released_ext(handle : Obj, id : Int) -> Unit = "gitilante_gesture_connect_released"
+extern "C" fn popover_new_ext() -> Obj = "gitilante_popover_new"
+#borrow(popover, widget)
+extern "C" fn popover_attach_ext(popover : Obj, widget : Obj) -> Unit = "gitilante_popover_attach"
+#borrow(popover, child)
+extern "C" fn popover_set_child_ext(popover : Obj, child : Obj) -> Unit = "gitilante_popover_set_child"
+#borrow(popover)
+extern "C" fn popover_popup_ext(popover : Obj) -> Unit = "gitilante_popover_popup"
+#borrow(popover)
+extern "C" fn popover_popdown_ext(popover : Obj) -> Unit = "gitilante_popover_popdown"
+#borrow(handle)
+extern "C" fn widget_detach_popovers_ext(handle : Obj) -> Unit = "gitilante_widget_detach_popovers"
+extern "C" fn idle_add_ext(id : Int) -> Unit = "gitilante_idle_add"
+extern "C" fn timeout_add_ms_ext(id : Int, ms : Int) -> Unit = "gitilante_timeout_add_ms"
+#borrow(joined)
+extern "C" fn spawn_argv_ext(joined : Bytes) -> Bool = "gitilante_spawn_argv"
+#borrow(path)
+extern "C" fn launch_default_ext(path : Bytes) -> Bool = "gitilante_launch_default"
+extern "C" fn style_manager_default_ext() -> Obj = "gitilante_style_manager_default"
+extern "C" fn source_view_new_ext() -> Obj = "gitilante_source_view_new"
+#borrow(handle)
+extern "C" fn widget_connect_focus_ext(handle : Obj, enter_id : Int, leave_id : Int) -> Unit = "gitilante_widget_connect_focus"
+#borrow(handle)
+extern "C" fn entry_select_region_ext(handle : Obj, start : Int, end : Int) -> Unit = "gitilante_entry_select_region"
+extern "C" fn cairo_curve_to_ext(cr : Int64, x1 : Double, y1 : Double, x2 : Double, y2 : Double, x3 : Double, y3 : Double) -> Unit = "gitilante_cairo_curve_to"
+extern "C" fn cairo_set_source_rgb_ext(cr : Int64, r : Double, g : Double, b : Double) -> Unit = "gitilante_cairo_set_source_rgb"
+
+pub fn cairo_new_path(cr : Int64) -> Unit {
+  cairo_new_path_ext(cr)
+}
+
+pub fn cairo_stroke(cr : Int64) -> Unit {
+  cairo_stroke_ext(cr)
+}
+
+pub fn cairo_fill(cr : Int64) -> Unit {
+  cairo_fill_ext(cr)
+}
+
+pub fn toggle_button_new_label(label : String) -> Obj {
+  toggle_button_new_label_ext(to_cstr(label))
+}
+
+pub fn popover_new() -> Obj {
+  popover_new_ext()
+}
+
+pub fn source_view_new() -> Obj {
+  source_view_new_ext()
+}
+
+pub fn style_manager_default() -> Obj {
+  style_manager_default_ext()
+}
+
+pub fn spawn_argv(args : Array[String]) -> Bool {
+  let buffer = @buffer.Buffer()
+  for arg in args {
+    buffer.write_bytesview(to_cstr(arg).exact_view())
+  }
+  spawn_argv_ext(buffer.to_bytes())
+}
+
+pub fn launch_default(path : String) -> Bool {
+  launch_default_ext(to_cstr(path))
+}
+
+pub fn cairo_curve_to(cr : Int64, x1 : Double, y1 : Double, x2 : Double, y2 : Double, x3 : Double, y3 : Double) -> Unit {
+  cairo_curve_to_ext(cr, x1, y1, x2, y2, x3, y3)
+}
+
+pub fn cairo_set_source_rgb(cr : Int64, r : Double, g : Double, b : Double) -> Unit {
+  cairo_set_source_rgb_ext(cr, r, g, b)
+}
+
+#borrow(handle)
+extern "C" fn widget_first_child_ext(handle : Obj) -> Obj = "gitilante_widget_first_child"
+#borrow(box, child)
+extern "C" fn box_remove_child_ext(box : Obj, child : Obj) -> Unit = "gitilante_box_remove_child"
+#borrow(handle)
+extern "C" fn flow_box_remove_all_ext(handle : Obj) -> Unit = "gitilante_flow_box_remove_all"
+
+
+pub fn box_remove_child(box : Obj, child : Obj) -> Unit {
+  box_remove_child_ext(box, child)
+}
+
+#borrow(path)
+extern "C" fn file_is_regular_ext(path : Bytes) -> Bool = "gitilante_file_is_regular"
+
+pub fn file_is_regular(path : String) -> Bool {
+  file_is_regular_ext(to_cstr(path))
+}
+
+// --- Generated public wrappers for the extern declarations above ---
+
+pub fn set_signal_func(f : FuncRef[(Int, Obj, Bytes, Int, Int) -> Int],
+) -> Unit {
+  set_signal_func_ext(f)
+}
+
+pub fn connect_void(handle : Obj, signal : String, id : Int) -> UInt64 {
+  connect_void_ext(handle, to_cstr(signal), id)
+}
+
+pub fn connect_text(handle : Obj, signal : String, id : Int) -> UInt64 {
+  connect_text_ext(handle, to_cstr(signal), id)
+}
+
+pub fn connect_row_selected(handle : Obj, id : Int) -> UInt64 {
+  connect_row_selected_ext(handle, id)
+}
+
+pub fn connect_row_activated(handle : Obj, id : Int) -> UInt64 {
+  connect_row_activated_ext(handle, id)
+}
+
+pub fn gesture_connect_pressed(handle : Obj, id : Int) -> UInt64 {
+  gesture_connect_pressed_ext(handle, id)
+}
+
+pub fn connect_key_pressed(handle : Obj, id : Int) -> UInt64 {
+  connect_key_pressed_ext(handle, id)
+}
+
+pub fn connect_value_changed(handle : Obj, id : Int) -> UInt64 {
+  connect_value_changed_ext(handle, id)
+}
+
+pub fn connect_response(handle : Obj, id : Int) -> UInt64 {
+  connect_response_ext(handle, id)
+}
+
+pub fn set_draw_func(f : FuncRef[(Int, Int64, Int, Int) -> Unit],
+) -> Unit {
+  set_draw_func_ext(f)
+}
+
+pub fn drawing_area_set_draw(handle : Obj, id : Int) -> Unit {
+  drawing_area_set_draw_ext(handle, id)
+}
+
+pub fn spinner_new() -> Obj {
+  spinner_new_ext()
+}
+
+pub fn spinner_start(handle : Obj) -> Unit {
+  spinner_start_ext(handle)
+}
+
+pub fn spinner_stop(handle : Obj) -> Unit {
+  spinner_stop_ext(handle)
+}
+
+pub fn box_append(box : Obj, child : Obj) -> Unit {
+  box_append_ext(box, child)
+}
+
+pub fn box_remove(box : Obj, child : Obj) -> Unit {
+  box_remove_ext(box, child)
+}
+
+pub fn scrolled_window_new() -> Obj {
+  scrolled_window_new_ext()
+}
+
+pub fn scrolled_window_set_child(handle : Obj, child : Obj) -> Unit {
+  scrolled_window_set_child_ext(handle, child)
+}
+
+pub fn scrolled_window_set_policy(handle : Obj, h : Int, v : Int) -> Unit {
+  scrolled_window_set_policy_ext(handle, h, v)
+}
+
+pub fn scrolled_window_get_vadjustment(handle : Obj) -> Obj {
+  scrolled_window_get_vadjustment_ext(handle)
+}
+
+pub fn adjustment_get_value(handle : Obj) -> Double {
+  adjustment_get_value_ext(handle)
+}
+
+pub fn adjustment_get_upper(handle : Obj) -> Double {
+  adjustment_get_upper_ext(handle)
+}
+
+pub fn paned_new(orientation : Int) -> Obj {
+  paned_new_ext(orientation)
+}
+
+pub fn paned_set_start_child(handle : Obj, child : Obj) -> Unit {
+  paned_set_start_child_ext(handle, child)
+}
+
+pub fn paned_set_end_child(handle : Obj, child : Obj) -> Unit {
+  paned_set_end_child_ext(handle, child)
+}
+
+pub fn paned_set_position(handle : Obj, position : Int) -> Unit {
+  paned_set_position_ext(handle, position)
+}
+
+pub fn paned_set_resize_start_child(handle : Obj, resize : Bool) -> Unit {
+  paned_set_resize_start_child_ext(handle, resize)
+}
+
+pub fn paned_set_shrink_start_child(handle : Obj, shrink : Bool) -> Unit {
+  paned_set_shrink_start_child_ext(handle, shrink)
+}
+
+pub fn listbox_new() -> Obj {
+  listbox_new_ext()
+}
+
+pub fn listbox_set_selection_mode(handle : Obj, mode : Int) -> Unit {
+  listbox_set_selection_mode_ext(handle, mode)
+}
+
+pub fn listbox_set_activate_on_single_click(handle : Obj, single : Bool) -> Unit {
+  listbox_set_activate_on_single_click_ext(handle, single)
+}
+
+pub fn listbox_append(handle : Obj, row : Obj) -> Unit {
+  listbox_append_ext(handle, row)
+}
+
+pub fn listbox_remove(handle : Obj, row : Obj) -> Unit {
+  listbox_remove_ext(handle, row)
+}
+
+
+pub fn listbox_row_count(handle : Obj) -> Int {
+  listbox_row_count_ext(handle)
+}
+
+pub fn listbox_unselect_all(handle : Obj) -> Unit {
+  listbox_unselect_all_ext(handle)
+}
+
+pub fn listbox_row_new() -> Obj {
+  listbox_row_new_ext()
+}
+
+pub fn listbox_row_set_child(handle : Obj, child : Obj) -> Unit {
+  listbox_row_set_child_ext(handle, child)
+}
+
+pub fn entry_new() -> Obj {
+  entry_new_ext()
+}
+
+pub fn search_entry_new() -> Obj {
+  search_entry_new_ext()
+}
+
+pub fn text_buffer_new() -> Obj {
+  text_buffer_new_ext()
+}
+
+pub fn text_view_new() -> Obj {
+  text_view_new_ext()
+}
+
+pub fn source_view_new_with_buffer(buffer : Obj) -> Obj {
+  source_view_new_with_buffer_ext(buffer)
+}
+
+pub fn source_buffer_new() -> Obj {
+  source_buffer_new_ext()
+}
+
+pub fn text_view_set_buffer(handle : Obj, buffer : Obj) -> Unit {
+  text_view_set_buffer_ext(handle, buffer)
+}
+
+pub fn text_view_set_editable(handle : Obj, editable : Bool) -> Unit {
+  text_view_set_editable_ext(handle, editable)
+}
+
+pub fn text_view_set_monospace(handle : Obj, mono : Bool) -> Unit {
+  text_view_set_monospace_ext(handle, mono)
+}
+
+pub fn text_view_set_cursor_visible(handle : Obj, visible : Bool) -> Unit {
+  text_view_set_cursor_visible_ext(handle, visible)
+}
+
+pub fn text_view_set_wrap_mode(handle : Obj, mode : Int) -> Unit {
+  text_view_set_wrap_mode_ext(handle, mode)
+}
+
+pub fn text_view_set_margins(handle : Obj, left : Int, right : Int, top : Int, bottom : Int) -> Unit {
+  text_view_set_margins_ext(handle, left, right, top, bottom)
+}
+
+pub fn text_view_set_pixels(handle : Obj, above : Int, below : Int) -> Unit {
+  text_view_set_pixels_ext(handle, above, below)
+}
+
+pub fn text_view_set_accepts_tab(handle : Obj, accepts : Bool) -> Unit {
+  text_view_set_accepts_tab_ext(handle, accepts)
+}
+
+pub fn text_view_set_highlight_current_line(handle : Obj, on : Bool) -> Unit {
+  text_view_set_highlight_current_line_ext(handle, on)
+}
+
+pub fn text_view_scroll_to_line(handle : Obj, buffer : Obj, line : Int) -> Unit {
+  text_view_scroll_to_line_ext(handle, buffer, line)
+}
+
+pub fn buffer_line_count(handle : Obj) -> Int {
+  buffer_line_count_ext(handle)
+}
+
+pub fn buffer_remove_all_tags(handle : Obj) -> Unit {
+  buffer_remove_all_tags_ext(handle)
+}
+
+pub fn buffer_apply_tag_chars(handle : Obj, tag : Obj, start : Int, end : Int) -> Unit {
+  buffer_apply_tag_chars_ext(handle, tag, start, end)
+}
+
+pub fn buffer_apply_tag_line(handle : Obj, tag : Obj, line : Int) -> Unit {
+  buffer_apply_tag_line_ext(handle, tag, line)
+}
+
+pub fn source_buffer_guess_language(buffer : Obj, path : String) -> Unit {
+  source_buffer_guess_language_ext(buffer, to_cstr(path))
+}
+
+pub fn source_buffer_set_highlight(buffer : Obj, highlight : Bool) -> Unit {
+  source_buffer_set_highlight_ext(buffer, highlight)
+}
+
+pub fn source_buffer_set_scheme_for_dark(buffer : Obj, dark : Bool) -> Unit {
+  source_buffer_set_scheme_for_dark_ext(buffer, dark)
+}
+
+pub fn dialog_set_child(dialog : Obj, child : Obj) -> Unit {
+  dialog_set_child_ext(dialog, child)
+}
+
+pub fn dialog_set_size(dialog : Obj, width : Int, height : Int) -> Unit {
+  dialog_set_size_ext(dialog, width, height)
+}
+
+pub fn dialog_present(dialog : Obj, parent : Obj) -> Unit {
+  dialog_present_ext(dialog, parent)
+}
+
+pub fn dialog_close(dialog : Obj) -> Unit {
+  dialog_close_ext(dialog)
+}
+
+pub fn alert_dialog_choose(dialog : Obj, parent : Obj) -> Unit {
+  alert_dialog_choose_ext(dialog, parent)
+}
+
+pub fn toolbar_view_new() -> Obj {
+  toolbar_view_new_ext()
+}
+
+pub fn toolbar_view_add_top_bar(handle : Obj, widget : Obj) -> Unit {
+  toolbar_view_add_top_bar_ext(handle, widget)
+}
+
+pub fn toolbar_view_set_content(handle : Obj, widget : Obj) -> Unit {
+  toolbar_view_set_content_ext(handle, widget)
+}
+
+pub fn header_bar_new() -> Obj {
+  header_bar_new_ext()
+}
+
+pub fn header_bar_pack_start(handle : Obj, widget : Obj) -> Unit {
+  header_bar_pack_start_ext(handle, widget)
+}
+
+pub fn header_bar_pack_end(handle : Obj, widget : Obj) -> Unit {
+  header_bar_pack_end_ext(handle, widget)
+}
+
+pub fn header_bar_set_title_widget(handle : Obj, widget : Obj) -> Unit {
+  header_bar_set_title_widget_ext(handle, widget)
+}
+
+pub fn toast_overlay_new() -> Obj {
+  toast_overlay_new_ext()
+}
+
+pub fn toast_overlay_set_child(handle : Obj, child : Obj) -> Unit {
+  toast_overlay_set_child_ext(handle, child)
+}
+
+pub fn gesture_click_new() -> Obj {
+  gesture_click_new_ext()
+}
+
+pub fn gesture_set_button(handle : Obj, button : Int) -> Unit {
+  gesture_set_button_ext(handle, button)
+}
+
+pub fn gesture_click_set_propagation(handle : Obj, phase : Int) -> Unit {
+  gesture_click_set_propagation_ext(handle, phase)
+}
+
+pub fn widget_add_controller(handle : Obj, controller : Obj) -> Unit {
+  widget_add_controller_ext(handle, controller)
+}
+
+pub fn event_controller_key_new() -> Obj {
+  event_controller_key_new_ext()
+}
+
+pub fn drawing_area_new() -> Obj {
+  drawing_area_new_ext()
+}
+
+pub fn drawing_area_set_content_width(handle : Obj, width : Int) -> Unit {
+  drawing_area_set_content_width_ext(handle, width)
+}
+
+pub fn window_set_content(window : Obj, content : Obj) -> Unit {
+  window_set_content_ext(window, content)
+}
+
+pub fn widget_set_width_request(handle : Obj, width : Int) -> Unit {
+  widget_set_width_request_ext(handle, width)
+}
+
+pub fn label_set_selectable(handle : Obj, selectable : Bool) -> Unit {
+  label_set_selectable_ext(handle, selectable)
+}
+
+pub fn button_set_has_frame(handle : Obj, frame : Bool) -> Unit {
+  button_set_has_frame_ext(handle, frame)
+}
+
+pub fn toggle_button_set_group(handle : Obj, other : Obj) -> Unit {
+  toggle_button_set_group_ext(handle, other)
+}
+
+pub fn toggle_button_set_active(handle : Obj, active : Bool) -> Unit {
+  toggle_button_set_active_ext(handle, active)
+}
+
+pub fn toggle_button_get_active(handle : Obj) -> Bool {
+  toggle_button_get_active_ext(handle)
+}
+
+pub fn flow_box_new() -> Obj {
+  flow_box_new_ext()
+}
+
+pub fn flow_box_set_column_mode(handle : Obj) -> Unit {
+  flow_box_set_column_mode_ext(handle)
+}
+
+pub fn flow_box_insert(handle : Obj, child : Obj, position : Int) -> Unit {
+  flow_box_insert_ext(handle, child, position)
+}
+
+pub fn flow_box_is_empty(handle : Obj) -> Bool {
+  flow_box_is_empty_ext(handle)
+}
+
+pub fn overlay_new() -> Obj {
+  overlay_new_ext()
+}
+
+pub fn overlay_set_child(handle : Obj, child : Obj) -> Unit {
+  overlay_set_child_ext(handle, child)
+}
+
+pub fn overlay_add_overlay(handle : Obj, child : Obj) -> Unit {
+  overlay_add_overlay_ext(handle, child)
+}
+
+pub fn listbox_select_row(handle : Obj, row : Obj) -> Unit {
+  listbox_select_row_ext(handle, row)
+}
+
+
+pub fn listbox_row_get_index(handle : Obj) -> Int {
+  listbox_row_get_index_ext(handle)
+}
+
+pub fn listbox_row_set_activatable(handle : Obj, activatable : Bool) -> Unit {
+  listbox_row_set_activatable_ext(handle, activatable)
+}
+
+pub fn listbox_row_set_selectable(handle : Obj, selectable : Bool) -> Unit {
+  listbox_row_set_selectable_ext(handle, selectable)
+}
+
+pub fn adjustment_get_page_size(handle : Obj) -> Double {
+  adjustment_get_page_size_ext(handle)
+}
+
+pub fn adjustment_get_lower(handle : Obj) -> Double {
+  adjustment_get_lower_ext(handle)
+}
+
+pub fn adjustment_set_value(handle : Obj, value : Double) -> Unit {
+  adjustment_set_value_ext(handle, value)
+}
+
+pub fn listbox_row_y(handle : Obj, index : Int) -> Double {
+  listbox_row_y_ext(handle, index)
+}
+
+pub fn listbox_row_height(handle : Obj, index : Int) -> Double {
+  listbox_row_height_ext(handle, index)
+}
+
+pub fn buffer_connect_mark_set(handle : Obj, id : Int) -> Unit {
+  buffer_connect_mark_set_ext(handle, id)
+}
+
+pub fn buffer_has_selection(handle : Obj) -> Bool {
+  buffer_has_selection_ext(handle)
+}
+
+pub fn buffer_selection_start_line(handle : Obj) -> Int {
+  buffer_selection_start_line_ext(handle)
+}
+
+pub fn buffer_selection_end_line(handle : Obj) -> Int {
+  buffer_selection_end_line_ext(handle)
+}
+
+pub fn buffer_selection_end_line_offset(handle : Obj) -> Int {
+  buffer_selection_end_line_offset_ext(handle)
+}
+
+pub fn buffer_apply_tag_line_range(handle : Obj, tag : Obj, line : Int, start : Int, end : Int) -> Unit {
+  buffer_apply_tag_line_range_ext(handle, tag, line, start, end)
+}
+
+pub fn buffer_create_tag_anon(handle : Obj) -> Obj {
+  buffer_create_tag_anon_ext(handle)
+}
+
+pub fn reveal_offset(view_handle : Obj, scrolled_handle : Obj, buffer_handle : Obj, line : Int, char_offset : Int) -> Unit {
+  reveal_offset_ext(view_handle, scrolled_handle, buffer_handle, line, char_offset)
+}
+
+pub fn gesture_connect_released(handle : Obj, id : Int) -> Unit {
+  gesture_connect_released_ext(handle, id)
+}
+
+pub fn popover_attach(popover : Obj, widget : Obj) -> Unit {
+  popover_attach_ext(popover, widget)
+}
+
+pub fn popover_set_child(popover : Obj, child : Obj) -> Unit {
+  popover_set_child_ext(popover, child)
+}
+
+pub fn popover_popup(popover : Obj) -> Unit {
+  popover_popup_ext(popover)
+}
+
+pub fn popover_popdown(popover : Obj) -> Unit {
+  popover_popdown_ext(popover)
+}
+
+pub fn widget_detach_popovers(handle : Obj) -> Unit {
+  widget_detach_popovers_ext(handle)
+}
+
+pub fn idle_add(id : Int) -> Unit {
+  idle_add_ext(id)
+}
+
+pub fn timeout_add_ms(id : Int, ms : Int) -> Unit {
+  timeout_add_ms_ext(id, ms)
+}
+
+pub fn widget_connect_focus(handle : Obj, enter_id : Int, leave_id : Int) -> Unit {
+  widget_connect_focus_ext(handle, enter_id, leave_id)
+}
+
+pub fn entry_select_region(handle : Obj, start : Int, end : Int) -> Unit {
+  entry_select_region_ext(handle, start, end)
+}
+
+pub fn flow_box_remove_all(handle : Obj) -> Unit {
+  flow_box_remove_all_ext(handle)
+}
+
+#borrow(handle, tag)
+extern "C" fn buffer_remove_tag_ext(handle : Obj, tag : Obj) -> Unit = "gitilante_buffer_remove_tag"
+#borrow(handle)
+extern "C" fn buffer_get_selection_text_ext(handle : Obj) -> Bytes = "gitilante_buffer_get_selection_text"
+#borrow(view_handle, scrolled_handle, buffer_handle)
+extern "C" fn reveal_char_offset_ext(view_handle : Obj, scrolled_handle : Obj, buffer_handle : Obj, char_offset : Int) -> Unit = "gitilante_reveal_char_offset"
+#borrow(handle, markup)
+extern "C" fn label_set_markup_ext(handle : Obj, markup : Bytes) -> Unit = "gitilante_label_set_markup"
+#borrow(handle, text)
+extern "C" fn buffer_insert_at_end_tagged_ext(handle : Obj, text : Bytes, tag : Obj) -> Unit = "gitilante_buffer_insert_at_end_tagged"
+#borrow(handle)
+extern "C" fn buffer_line_char_count_ext(handle : Obj, line : Int) -> Int = "gitilante_buffer_line_char_count"
+
+pub fn buffer_remove_tag(handle : Obj, tag : Obj) -> Unit {
+  buffer_remove_tag_ext(handle, tag)
+}
+
+pub fn buffer_get_selection_text(handle : Obj) -> String {
+  from_cstr(buffer_get_selection_text_ext(handle))
+}
+
+pub fn reveal_char_offset(view_handle : Obj, scrolled_handle : Obj, buffer_handle : Obj, char_offset : Int) -> Unit {
+  reveal_char_offset_ext(view_handle, scrolled_handle, buffer_handle, char_offset)
+}
+
+pub fn label_set_markup(handle : Obj, markup : String) -> Unit {
+  label_set_markup_ext(handle, to_cstr(markup))
+}
+
+pub fn buffer_insert_at_end_tagged(handle : Obj, text : String, tag : Obj) -> Unit {
+  buffer_insert_at_end_tagged_ext(handle, to_cstr(text), tag)
+}
+
+pub fn buffer_line_char_count(handle : Obj, line : Int) -> Int {
+  buffer_line_char_count_ext(handle, line)
+}
+
+#borrow(handle, prop)
+extern "C" fn tag_set_rgba_ext(handle : Obj, prop : Bytes, r : Double, g : Double, b : Double, a : Double) -> Unit = "gitilante_tag_set_rgba"
+
+pub fn tag_set_rgba(handle : Obj, prop : String, r : Double, g : Double, b : Double, a : Double) -> Unit {
+  tag_set_rgba_ext(handle, to_cstr(prop), r, g, b, a)
+}
+
+#borrow(text)
+extern "C" fn write_stdout_ext(text : Bytes) -> Unit = "gitilante_write_stdout"
+
+#borrow(handle, signal)
+extern "C" fn connect_notify_ext(handle : Obj, signal : Bytes, id : Int) -> UInt64 = "gitilante_connect_notify"
+
+pub fn write_stdout(text : String) -> Unit {
+  write_stdout_ext(to_cstr(text))
+}
+
+#borrow(handle)
+extern "C" fn is_null_ext(handle : Obj) -> Bool = "gitilante_is_null"
+
+pub fn is_null(handle : Obj) -> Bool {
+  is_null_ext(handle)
+}
+
+pub fn listbox_row_at_index(handle : Obj, index : Int) -> Obj? {
+  let row = listbox_row_at_index_ext(handle, index)
+  if is_null(row) {
+    None
+  } else {
+    Some(row)
+  }
+}
+
+pub fn listbox_get_selected_row(handle : Obj) -> Obj? {
+  let row = listbox_get_selected_row_ext(handle)
+  if is_null(row) {
+    None
+  } else {
+    Some(row)
+  }
+}
+
+pub fn widget_first_child(handle : Obj) -> Obj? {
+  let child = widget_first_child_ext(handle)
+  if is_null(child) {
+    None
+  } else {
+    Some(child)
+  }
+}
+
+extern "C" fn gtk_init_check_ext() -> Bool = "gitilante_gtk_init_check"
+
+pub fn gtk_init_check() -> Bool {
+  gtk_init_check_ext()
+}
+
+#borrow(handle)
+extern "C" fn widget_y_in_parent_ext(handle : Obj) -> Double = "gitilante_widget_y_in_parent"
+
+pub fn widget_y_in_parent(handle : Obj) -> Double {
+  widget_y_in_parent_ext(handle)
 }

@@ -1,6 +1,7 @@
 // Native FFI package: hand-written shims for GLib, GTK4, libadwaita and
 // GtkSourceView 5. Only `native` is supported.
 import {
+  "moonbitlang/core/buffer",
   "moonbitlang/core/debug",
   "moonbitlang/core/encoding/utf8" @encoding/utf8,
   "moonbitlang/core/hashmap" @hashmap,

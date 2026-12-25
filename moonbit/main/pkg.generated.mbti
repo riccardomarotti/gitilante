@@ -6,6 +6,7 @@ package "ric/gitilante/main"
 // Errors
 
 // Types and methods
+type Args
 
 // Type aliases
 

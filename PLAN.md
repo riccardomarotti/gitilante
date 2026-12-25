@@ -134,10 +134,10 @@ process spawning, mirroring the Rust helpers in `tests/common/mod.rs`.
 
 ## Current status (see PROGRESS.md)
 
-Phases 0-4 are complete and tested (289/289 tests). The FFI surface in
-`moonbit/ffi` (widgets, signals, drawing, dialogs, syntax highlighting) is
-written and compiles; the MoonBit UI layer (Phases 6-7) is the remaining
-work.
+All phases 0-7 are complete: backend, algorithms, search, conflict logic,
+FFI surface and the GTK UI in `moonbit/ui/app`. 299/299 tests pass and the
+GUI is verified under Xvfb against real repositories. See PROGRESS.md for
+the verified feature list and minor known deviations.
 
 ## Non-goals
 

@@ -129,3 +129,68 @@ pub fn on_alert_response(dialog : Obj, handler : (Int) -> Unit) -> Unit {
   })
   ignore(connect_response_ext(dialog, id))
 }
+
+///| Connects a gesture's "released" signal.
+pub fn on_gesture_released(gesture : Obj, handler : () -> Unit) -> Unit {
+  let id = register_handler(ev => {
+    ignore(ev)
+    handler()
+    0
+  })
+  gesture_connect_released_ext(gesture, id)
+}
+
+///| Runs `handler` once on the next main-loop idle iteration.
+pub fn idle_once(handler : () -> Unit) -> Unit {
+  let id = register_handler(ev => {
+    ignore(ev)
+    handler()
+    0
+  })
+  idle_add_ext(id)
+}
+
+///| Runs `handler` once after `ms` milliseconds.
+pub fn timeout_once(ms : Int, handler : () -> Unit) -> Unit {
+  let id = register_handler(ev => {
+    ignore(ev)
+    handler()
+    0
+  })
+  timeout_add_ms_ext(id, ms)
+}
+
+///| Tracks keyboard focus entering and leaving a widget.
+pub fn on_focus_events(widget : Obj, on_enter : () -> Unit, on_leave : () -> Unit) -> Unit {
+  let enter_id = register_handler(ev => {
+    ignore(ev)
+    on_enter()
+    0
+  })
+  let leave_id = register_handler(ev => {
+    ignore(ev)
+    on_leave()
+    0
+  })
+  widget_connect_focus_ext(widget, enter_id, leave_id)
+}
+
+///| Connects a text buffer's mark-set signal (selection changes).
+pub fn on_mark_set(buffer : Obj, handler : () -> Unit) -> Unit {
+  let id = register_handler(ev => {
+    ignore(ev)
+    handler()
+    0
+  })
+  buffer_connect_mark_set_ext(buffer, id)
+}
+
+
+///| Connects a GObject notify::* signal (extra GParamSpec argument).
+pub fn on_notify(instance : Obj, signal : String, handler : (SignalEvent) -> Unit) -> Unit {
+  let id = register_handler(ev => {
+    handler(ev)
+    0
+  })
+  ignore(connect_notify_ext(instance, to_cstr(signal), id))
+}

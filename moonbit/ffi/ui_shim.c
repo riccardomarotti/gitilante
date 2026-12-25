@@ -187,7 +187,7 @@ static void trampoline_noargs(void *instance, gpointer user_data) {
   if (g_signal_func == NULL)
     return;
   void *boxed = gitilante_box_gobject(g_object_ref(instance));
-  g_signal_func(sd->id, boxed, NULL, 0, 0);
+  g_signal_func(sd->id, boxed, moonbit_from_cstr(""), 0, 0);
 }
 
 uint64_t gitilante_connect_void(void *handle, const char *signal,
@@ -225,7 +225,7 @@ static void trampoline_row(void *instance, GtkListBoxRow *row,
     return;
   void *boxed = gitilante_box_gobject(g_object_ref(instance));
   int32_t index = row == NULL ? -1 : gtk_list_box_row_get_index(row);
-  g_signal_func(sd->id, boxed, NULL, index, 0);
+  g_signal_func(sd->id, boxed, moonbit_from_cstr(""), index, 0);
 }
 
 uint64_t gitilante_connect_row_selected(void *handle, int32_t id) {
@@ -248,7 +248,7 @@ static void trampoline_gesture_pressed(GtkGestureClick *gesture, int n_press,
   if (g_signal_func == NULL)
     return;
   void *boxed = gitilante_box_gobject(g_object_ref(gesture));
-  g_signal_func(sd->id, boxed, NULL, (int32_t)x, (int32_t)y);
+  g_signal_func(sd->id, boxed, moonbit_from_cstr(""), (int32_t)x, (int32_t)y);
 }
 
 uint64_t gitilante_gesture_connect_pressed(void *handle, int32_t id) {
@@ -264,7 +264,7 @@ static gboolean trampoline_close_request(void *instance, gpointer user_data) {
   if (g_signal_func == NULL)
     return FALSE;
   void *boxed = gitilante_box_gobject(g_object_ref(instance));
-  g_signal_func(sd->id, boxed, NULL, 0, 0);
+  g_signal_func(sd->id, boxed, moonbit_from_cstr(""), 0, 0);
   return FALSE;
 }
 
@@ -285,7 +285,7 @@ static gboolean trampoline_key_pressed(void *controller, guint keyval,
   if (g_signal_func == NULL)
     return FALSE;
   void *boxed = gitilante_box_gobject(g_object_ref(controller));
-  return (gboolean)g_signal_func(sd->id, boxed, NULL, (int32_t)keyval,
+  return (gboolean)g_signal_func(sd->id, boxed, moonbit_from_cstr(""), (int32_t)keyval,
                                  (int32_t)state);
 }
 
@@ -315,7 +315,7 @@ static void trampoline_response(AdwAlertDialog *dialog, const char *response,
     value = 1;
   else if (strcmp(response, "cancel") == 0)
     value = 2;
-  g_signal_func(sd->id, NULL, NULL, value, 0);
+  g_signal_func(sd->id, NULL, moonbit_from_cstr(""), value, 0);
 }
 
 uint64_t gitilante_connect_response(void *handle, int32_t id) {
@@ -535,7 +535,12 @@ void *gitilante_search_entry_new(void) {
 }
 
 void gitilante_entry_set_placeholder(void *handle, const char *text) {
-  gtk_editable_set_text((GtkEditable *)gitilante_unbox(handle), text);
+  GtkWidget *widget = (GtkWidget *)gitilante_unbox(handle);
+  if (GTK_IS_SEARCH_ENTRY(widget)) {
+    gtk_search_entry_set_placeholder_text(GTK_SEARCH_ENTRY(widget), text);
+  } else {
+    gtk_entry_set_placeholder_text(GTK_ENTRY(widget), text);
+  }
 }
 
 moonbit_bytes_t gitilante_editable_get_text(void *handle) {
@@ -631,8 +636,14 @@ void gitilante_text_view_scroll_to_line(void *handle, void *buffer, int32_t line
   }
 }
 
-void gitilante_buffer_set_text(void *handle, const char *text) {
-  gtk_text_buffer_set_text((GtkTextBuffer *)gitilante_unbox(handle), text ? text : "", -1);
+void gitilante_buffer_set_text(void *handle, moonbit_bytes_t bytes) {
+  int32_t len = bytes == NULL ? 0 : Moonbit_array_length(bytes);
+  // Strings cross as NUL-terminated UTF-8; drop the terminator while keeping
+  // any embedded NUL bytes intact (binary conflict previews).
+  if (len > 0 && bytes[len - 1] == 0)
+    len--;
+  gtk_text_buffer_set_text((GtkTextBuffer *)gitilante_unbox(handle),
+                           (const char *)bytes, len);
 }
 
 moonbit_bytes_t gitilante_buffer_get_text(void *handle) {
@@ -830,8 +841,12 @@ void gitilante_toast_overlay_set_child(void *handle, void *child) {
                               GTK_WIDGET(gitilante_unbox(child)));
 }
 
-void gitilante_toast_overlay_add_toast(void *handle, const char *message) {
+void gitilante_toast_overlay_add_toast(void *handle, const char *message,
+                                      int32_t timeout_seconds) {
   AdwToast *toast = adw_toast_new(message);
+  if (timeout_seconds > 0) {
+    adw_toast_set_timeout(toast, (guint)timeout_seconds);
+  }
   adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(gitilante_unbox(handle)), toast);
 }
 
@@ -990,4 +1005,533 @@ void gitilante_listbox_row_bounds(void *list_handle, int32_t index, double *out_
     return;
   *out_y = (double)bounds.origin.y;
   *out_height = (double)bounds.size.height;
+}
+
+// --- Phase 6 additions ---
+
+void gitilante_widget_set_width_request(void *handle, int32_t width) {
+  gtk_widget_set_size_request((GtkWidget *)gitilante_unbox(handle), width, -1);
+}
+
+void gitilante_label_set_selectable(void *handle, int32_t selectable) {
+  gtk_label_set_selectable((GtkLabel *)gitilante_unbox(handle), selectable);
+}
+
+void gitilante_button_set_has_frame(void *handle, int32_t frame) {
+  gtk_button_set_has_frame((GtkButton *)gitilante_unbox(handle), frame);
+}
+
+
+
+void *gitilante_toggle_button_new_label(const char *label) {
+  return gitilante_box_new_gobject(g_object_new(gtk_toggle_button_get_type(), "label", label ? label : "", NULL));
+}
+
+void gitilante_toggle_button_set_group(void *handle, void *other) {
+  gtk_toggle_button_set_group((GtkToggleButton *)gitilante_unbox(handle),
+                              (GtkToggleButton *)gitilante_unbox(other));
+}
+
+void gitilante_toggle_button_set_active(void *handle, int32_t active) {
+  gtk_toggle_button_set_active((GtkToggleButton *)gitilante_unbox(handle), active);
+}
+
+int32_t gitilante_toggle_button_get_active(void *handle) {
+  return gtk_toggle_button_get_active((GtkToggleButton *)gitilante_unbox(handle));
+}
+
+void *gitilante_flow_box_new(void) {
+  return gitilante_box_new_gobject(gtk_flow_box_new());
+}
+
+void gitilante_flow_box_set_column_mode(void *handle) {
+  GtkFlowBox *box = (GtkFlowBox *)gitilante_unbox(handle);
+  gtk_flow_box_set_selection_mode(box, GTK_SELECTION_NONE);
+  gtk_flow_box_set_min_children_per_line(box, 1);
+  gtk_flow_box_set_max_children_per_line(box, 100);
+  gtk_flow_box_set_row_spacing(box, 2);
+  gtk_flow_box_set_column_spacing(box, 4);
+  gtk_flow_box_set_homogeneous(box, FALSE);
+}
+
+void gitilante_flow_box_insert(void *handle, void *child, int32_t position) {
+  gtk_flow_box_insert((GtkFlowBox *)gitilante_unbox(handle),
+                      (GtkWidget *)gitilante_unbox(child), position);
+}
+
+int32_t gitilante_flow_box_is_empty(void *handle) {
+  return gtk_widget_get_first_child((GtkWidget *)gitilante_unbox(handle)) == NULL;
+}
+
+void *gitilante_overlay_new(void) {
+  return gitilante_box_new_gobject(gtk_overlay_new());
+}
+
+void gitilante_overlay_set_child(void *handle, void *child) {
+  gtk_overlay_set_child((GtkOverlay *)gitilante_unbox(handle), (GtkWidget *)gitilante_unbox(child));
+}
+
+void gitilante_overlay_add_overlay(void *handle, void *child) {
+  gtk_overlay_add_overlay((GtkOverlay *)gitilante_unbox(handle), (GtkWidget *)gitilante_unbox(child));
+}
+
+void gitilante_listbox_select_row(void *handle, void *row) {
+  gtk_list_box_select_row((GtkListBox *)gitilante_unbox(handle),
+                          (GtkListBoxRow *)gitilante_unbox(row));
+}
+
+void *gitilante_listbox_get_selected_row(void *handle) {
+  GtkListBoxRow *row = gtk_list_box_get_selected_row((GtkListBox *)gitilante_unbox(handle));
+  if (row == NULL)
+    return NULL;
+  return gitilante_box_gobject(g_object_ref(row));
+}
+
+int32_t gitilante_listbox_row_get_index(void *handle) {
+  return gtk_list_box_row_get_index((GtkListBoxRow *)gitilante_unbox(handle));
+}
+
+void gitilante_listbox_row_set_activatable(void *handle, int32_t activatable) {
+  gtk_list_box_row_set_activatable((GtkListBoxRow *)gitilante_unbox(handle), activatable);
+}
+
+void gitilante_listbox_row_set_selectable(void *handle, int32_t selectable) {
+  gtk_list_box_row_set_selectable((GtkListBoxRow *)gitilante_unbox(handle), selectable);
+}
+
+double gitilante_adjustment_get_page_size(void *handle) {
+  return gtk_adjustment_get_page_size((GtkAdjustment *)gitilante_unbox(handle));
+}
+
+double gitilante_adjustment_get_lower(void *handle) {
+  return gtk_adjustment_get_lower((GtkAdjustment *)gitilante_unbox(handle));
+}
+
+void gitilante_adjustment_set_value(void *handle, double value) {
+  gtk_adjustment_set_value((GtkAdjustment *)gitilante_unbox(handle), value);
+}
+
+void gitilante_listbox_row_bounds(void *list_handle, int32_t index, double *out_y, double *out_height);
+
+double gitilante_listbox_row_y(void *list_handle, int32_t index) {
+  double y = 0, h = 0;
+  gitilante_listbox_row_bounds(list_handle, index, &y, &h);
+  return y;
+}
+
+double gitilante_listbox_row_height(void *list_handle, int32_t index) {
+  double y = 0, h = 0;
+  gitilante_listbox_row_bounds(list_handle, index, &y, &h);
+  return h;
+}
+
+static void trampoline_mark_set(void *instance, void *iter, void *mark, gpointer user_data);
+
+void gitilante_buffer_connect_mark_set(void *handle, int32_t id) {
+  g_signal_connect_data(gitilante_unbox(handle), "mark-set", G_CALLBACK(trampoline_mark_set),
+                        gitilante_sig_new(id, 0), (GClosureNotify)gitilante_sig_free, 0);
+}
+
+int32_t gitilante_buffer_has_selection(void *handle) {
+  return gtk_text_buffer_get_has_selection((GtkTextBuffer *)gitilante_unbox(handle));
+}
+
+void gitilante_buffer_selection_lines(void *handle, int32_t *out) {
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(handle);
+  GtkTextIter start, end;
+  if (!gtk_text_buffer_get_selection_bounds(buf, &start, &end)) {
+    out[0] = 0;
+    out[1] = 0;
+    out[2] = 0;
+    return;
+  }
+  out[0] = gtk_text_iter_get_line(&start);
+  out[1] = gtk_text_iter_get_line(&end);
+  out[2] = gtk_text_iter_get_line_offset(&end);
+}
+
+void gitilante_buffer_apply_tag_line_range(void *handle, void *tag, int32_t line,
+                                           int32_t start_char, int32_t end_char) {
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(handle);
+  GtkTextIter start, end;
+  gtk_text_buffer_get_iter_at_line(buf, &start, line);
+  gtk_text_buffer_get_iter_at_line(buf, &end, line);
+  if (!gtk_text_iter_forward_chars(&start, start_char)) {
+    /* applying to end is ok */
+  }
+  if (!gtk_text_iter_forward_chars(&end, end_char)) {
+    return;
+  }
+  gtk_text_buffer_apply_tag(buf, (GtkTextTag *)gitilante_unbox(tag), &start, &end);
+}
+
+void *gitilante_buffer_create_tag_anon(void *handle) {
+  return gitilante_box_new_gobject(
+      gtk_text_buffer_create_tag((GtkTextBuffer *)gitilante_unbox(handle), NULL, NULL));
+}
+
+void gitilante_reveal_offset(void *view_handle, void *scrolled_handle, void *buffer_handle,
+                             int32_t line, int32_t char_offset) {
+  GtkTextView *view = (GtkTextView *)gitilante_unbox(view_handle);
+  GtkScrolledWindow *scrolled = (GtkScrolledWindow *)gitilante_unbox(scrolled_handle);
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(buffer_handle);
+  GtkTextIter iter;
+  gtk_text_buffer_get_iter_at_line(buf, &iter, line);
+  gtk_text_iter_forward_chars(&iter, char_offset);
+  gtk_text_view_scroll_to_iter(view, &iter, 0.0, FALSE, 0.0, 0.3);
+  GdkRectangle location;
+  gtk_text_view_get_iter_location(view, &iter, &location);
+  GtkWidget *content = gtk_scrolled_window_get_child(scrolled);
+  if (content == NULL)
+    return;
+  graphene_point_t point = GRAPHENE_POINT_INIT(0.0f, (float)location.y);
+  graphene_point_t out;
+  if (!gtk_widget_compute_point((GtkWidget *)view, content, &point, &out))
+    return;
+  GtkAdjustment *adj = gtk_scrolled_window_get_vadjustment(scrolled);
+  double y = (double)out.y;
+  double top = y - gtk_adjustment_get_page_size(adj) / 3.0;
+  double lower = gtk_adjustment_get_lower(adj);
+  double maximum = gtk_adjustment_get_upper(adj) - gtk_adjustment_get_page_size(adj);
+  if (maximum < lower)
+    maximum = lower;
+  if (top < lower)
+    top = lower;
+  if (top > maximum)
+    top = maximum;
+  gtk_adjustment_set_value(adj, top);
+}
+
+void gitilante_gesture_connect_released(void *handle, int32_t id);
+
+static void trampoline_gesture_released(GtkGestureClick *gesture, int n_press, double x,
+                                        double y, gpointer user_data) {
+  (void)n_press;
+  GitilanteSigData *sd = (GitilanteSigData *)user_data;
+  if (g_signal_func == NULL)
+    return;
+  void *boxed = gitilante_box_gobject(g_object_ref(gesture));
+  g_signal_func(sd->id, boxed, moonbit_from_cstr(""), (int32_t)x, (int32_t)y);
+}
+
+void gitilante_gesture_connect_released(void *handle, int32_t id) {
+  g_signal_connect_data(gitilante_unbox(handle), "released",
+                        G_CALLBACK(trampoline_gesture_released), gitilante_sig_new(id, 4),
+                        (GClosureNotify)gitilante_sig_free, 0);
+}
+
+void *gitilante_popover_new(void) {
+  return gitilante_box_new_gobject(gtk_popover_new());
+}
+
+void gitilante_popover_attach(void *popover, void *widget) {
+  gtk_widget_set_parent((GtkWidget *)gitilante_unbox(popover),
+                        (GtkWidget *)gitilante_unbox(widget));
+  GtkPopover *p = (GtkPopover *)gitilante_unbox(popover);
+  gtk_popover_set_has_arrow(p, TRUE);
+  gtk_popover_set_autohide(p, TRUE);
+}
+
+void gitilante_popover_set_child(void *popover, void *child) {
+  gtk_popover_set_child((GtkPopover *)gitilante_unbox(popover),
+                        (GtkWidget *)gitilante_unbox(child));
+}
+
+void gitilante_popover_popup(void *popover) {
+  gtk_popover_popup((GtkPopover *)gitilante_unbox(popover));
+}
+
+void gitilante_popover_popdown(void *popover) {
+  gtk_popover_popdown((GtkPopover *)gitilante_unbox(popover));
+}
+
+void gitilante_widget_detach_popovers(void *handle) {
+  GtkWidget *widget = (GtkWidget *)gitilante_unbox(handle);
+  GtkWidget *child = gtk_widget_get_first_child(widget);
+  while (child != NULL) {
+    GtkWidget *next = gtk_widget_get_next_sibling(child);
+    if (GTK_IS_POPOVER(child)) {
+      gtk_widget_unparent(child);
+    }
+    child = next;
+  }
+}
+
+static gboolean gitilante_idle_trampoline(gpointer data) {
+  GitilanteSigData *sd = (GitilanteSigData *)data;
+  if (g_signal_func != NULL) {
+    g_signal_func(sd->id, NULL, moonbit_from_cstr(""), 0, 0);
+  }
+  free(sd);
+  return G_SOURCE_REMOVE;
+}
+
+void gitilante_idle_add(int32_t id) {
+  g_idle_add(gitilante_idle_trampoline, gitilante_sig_new(id, 10));
+}
+
+static gboolean gitilante_timeout_trampoline(gpointer data) {
+  GitilanteSigData *sd = (GitilanteSigData *)data;
+  if (g_signal_func != NULL) {
+    g_signal_func(sd->id, NULL, moonbit_from_cstr(""), 0, 0);
+  }
+  free(sd);
+  return G_SOURCE_REMOVE;
+}
+
+void gitilante_timeout_add_ms(int32_t id, int32_t ms) {
+  g_timeout_add((guint)ms, gitilante_timeout_trampoline, gitilante_sig_new(id, 11));
+}
+
+int32_t gitilante_spawn_argv(moonbit_bytes_t joined) {
+  int32_t length = Moonbit_array_length(joined);
+  int count = 1;
+  for (int32_t i = 0; i < length; i++) {
+    if (joined[i] == 0)
+      count++;
+  }
+  if (length == 0)
+    return 0;
+  char **argv = malloc(sizeof(char *) * (count + 1));
+  int index = 0;
+  argv[index++] = (char *)joined;
+  for (int32_t i = 0; i < length; i++) {
+    if (joined[i] == 0 && i + 1 < length) {
+      argv[index++] = (char *)joined + i + 1;
+    }
+  }
+  argv[index] = NULL;
+  GError *error = NULL;
+  gboolean ok = g_spawn_async(NULL, argv, NULL, G_SPAWN_DEFAULT, NULL, NULL, NULL, &error);
+  free(argv);
+  if (error != NULL) {
+    g_error_free(error);
+    return 0;
+  }
+  return ok ? 1 : 0;
+}
+
+int32_t gitilante_launch_default(const char *path) {
+  gchar *uri = g_filename_to_uri(path, NULL, NULL);
+  if (uri == NULL)
+    return 0;
+  GError *error = NULL;
+  gboolean ok = g_app_info_launch_default_for_uri(uri, NULL, &error);
+  g_free(uri);
+  if (error != NULL) {
+    g_error_free(error);
+    return 0;
+  }
+  return ok ? 1 : 0;
+}
+
+void *gitilante_style_manager_default(void) {
+  return gitilante_box_gobject(g_object_ref(adw_style_manager_get_default()));
+}
+
+void *gitilante_source_view_new(void) {
+  return gitilante_box_new_gobject(gtk_source_view_new());
+}
+
+void gitilante_widget_connect_focus(void *handle, int32_t enter_id, int32_t leave_id) {
+  GtkEventController *controller = gtk_event_controller_focus_new();
+  g_signal_connect_data(controller, "enter", G_CALLBACK(trampoline_noargs),
+                        gitilante_sig_new(enter_id, 0), (GClosureNotify)gitilante_sig_free, 0);
+  g_signal_connect_data(controller, "leave", G_CALLBACK(trampoline_noargs),
+                        gitilante_sig_new(leave_id, 0), (GClosureNotify)gitilante_sig_free, 0);
+  gtk_widget_add_controller((GtkWidget *)gitilante_unbox(handle), controller);
+}
+
+void gitilante_entry_select_region(void *handle, int32_t start, int32_t end) {
+  gtk_editable_select_region((GtkEditable *)gitilante_unbox(handle), start, end);
+}
+
+void gitilante_cairo_curve_to(int64_t cr, double x1, double y1, double x2, double y2,
+                              double x3, double y3) {
+  cairo_curve_to(as_cr(cr), x1, y1, x2, y2, x3, y3);
+}
+
+void gitilante_cairo_set_source_rgb(int64_t cr, double r, double g, double b) {
+  cairo_set_source_rgb(as_cr(cr), r, g, b);
+}
+
+int32_t gitilante_buffer_selection_start_line(void *handle) {
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(handle);
+  GtkTextIter start, end;
+  if (!gtk_text_buffer_get_selection_bounds(buf, &start, &end))
+    return 0;
+  return gtk_text_iter_get_line(&start);
+}
+
+int32_t gitilante_buffer_selection_end_line(void *handle) {
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(handle);
+  GtkTextIter start, end;
+  if (!gtk_text_buffer_get_selection_bounds(buf, &start, &end))
+    return 0;
+  return gtk_text_iter_get_line(&end);
+}
+
+int32_t gitilante_buffer_selection_end_line_offset(void *handle) {
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(handle);
+  GtkTextIter start, end;
+  if (!gtk_text_buffer_get_selection_bounds(buf, &start, &end))
+    return 0;
+  return gtk_text_iter_get_line_offset(&end);
+}
+
+void *gitilante_widget_first_child(void *handle) {
+  GtkWidget *child = gtk_widget_get_first_child((GtkWidget *)gitilante_unbox(handle));
+  if (child == NULL)
+    return NULL;
+  return gitilante_box_gobject(g_object_ref(child));
+}
+
+void gitilante_box_remove_child(void *box, void *child) {
+  gtk_box_remove((GtkBox *)gitilante_unbox(box), (GtkWidget *)gitilante_unbox(child));
+}
+
+void gitilante_flow_box_remove_all(void *handle) {
+  GtkWidget *box = (GtkWidget *)gitilante_unbox(handle);
+  GtkWidget *child = gtk_widget_get_first_child(box);
+  while (child != NULL) {
+    GtkWidget *next = gtk_widget_get_next_sibling(child);
+    gtk_flow_box_remove((GtkFlowBox *)box, child);
+    child = next;
+  }
+}
+
+int32_t gitilante_file_is_regular(const char *path) {
+  return g_file_test(path, G_FILE_TEST_IS_REGULAR) ? 1 : 0;
+}
+
+void gitilante_buffer_remove_tag(void *handle, void *tag) {
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(handle);
+  GtkTextIter start, end;
+  gtk_text_buffer_get_bounds(buf, &start, &end);
+  gtk_text_buffer_remove_tag(buf, (GtkTextTag *)gitilante_unbox(tag), &start, &end);
+}
+
+moonbit_bytes_t gitilante_buffer_get_selection_text(void *handle) {
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(handle);
+  GtkTextIter start, end;
+  if (!gtk_text_buffer_get_selection_bounds(buf, &start, &end)) {
+    return moonbit_make_bytes(0, 0);
+  }
+  char *text = gtk_text_buffer_get_text(buf, &start, &end, TRUE);
+  moonbit_bytes_t bytes = moonbit_from_cstr(text);
+  g_free(text);
+  return bytes;
+}
+
+void gitilante_reveal_char_offset(void *view_handle, void *scrolled_handle, void *buffer_handle,
+                                  int32_t char_offset) {
+  GtkTextView *view = (GtkTextView *)gitilante_unbox(view_handle);
+  GtkScrolledWindow *scrolled = (GtkScrolledWindow *)gitilante_unbox(scrolled_handle);
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(buffer_handle);
+  GtkTextIter iter;
+  gtk_text_buffer_get_iter_at_offset(buf, &iter, char_offset);
+  gtk_text_view_scroll_to_iter(view, &iter, 0.0, FALSE, 0.0, 0.3);
+  GdkRectangle location;
+  gtk_text_view_get_iter_location(view, &iter, &location);
+  GtkWidget *content = gtk_scrolled_window_get_child(scrolled);
+  if (content == NULL)
+    return;
+  graphene_point_t point = GRAPHENE_POINT_INIT(0.0f, (float)location.y);
+  graphene_point_t out;
+  if (!gtk_widget_compute_point((GtkWidget *)view, content, &point, &out))
+    return;
+  GtkAdjustment *adj = gtk_scrolled_window_get_vadjustment(scrolled);
+  double top = (double)out.y - gtk_adjustment_get_page_size(adj) / 3.0;
+  double lower = gtk_adjustment_get_lower(adj);
+  double maximum = gtk_adjustment_get_upper(adj) - gtk_adjustment_get_page_size(adj);
+  if (maximum < lower)
+    maximum = lower;
+  if (top < lower)
+    top = lower;
+  if (top > maximum)
+    top = maximum;
+  gtk_adjustment_set_value(adj, top);
+}
+
+void gitilante_label_set_markup(void *handle, const char *markup) {
+  gtk_label_set_markup((GtkLabel *)gitilante_unbox(handle), markup ? markup : "");
+}
+
+void gitilante_buffer_insert_at_end_tagged(void *handle, const char *text, void *tag) {
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(handle);
+  GtkTextIter end;
+  gtk_text_buffer_get_end_iter(buf, &end);
+  if (tag == NULL) {
+    gtk_text_buffer_insert(buf, &end, text, -1);
+  } else {
+    gtk_text_buffer_insert_with_tags(buf, &end, text, -1, (GtkTextTag *)gitilante_unbox(tag), NULL);
+  }
+}
+
+int32_t gitilante_buffer_line_char_count(void *handle, int32_t line) {
+  GtkTextBuffer *buf = (GtkTextBuffer *)gitilante_unbox(handle);
+  GtkTextIter start, end;
+  gtk_text_buffer_get_iter_at_line(buf, &start, line);
+  end = start;
+  if (!gtk_text_iter_ends_line(&end)) {
+    gtk_text_iter_forward_to_line_end(&end);
+  }
+  return gtk_text_iter_get_line_offset(&end);
+}
+
+void gitilante_tag_set_rgba(void *handle, const char *prop, double r, double g, double b, double a) {
+  GdkRGBA color = {r, g, b, a};
+  g_object_set(gitilante_unbox(handle), prop, &color, NULL);
+}
+
+void gitilante_write_stdout(const char *text) {
+  fputs(text ? text : "", stdout);
+  fflush(stdout);
+}
+
+int32_t gitilante_is_null(void *handle) {
+  return handle == NULL ? 1 : 0;
+}
+
+int32_t gitilante_gtk_init_check(void) {
+  return gtk_init_check() ? 1 : 0;
+}
+
+static void trampoline_notify(void *instance, void *pspec, gpointer user_data) {
+  (void)pspec;
+  GitilanteSigData *sd = (GitilanteSigData *)user_data;
+  if (g_signal_func == NULL)
+    return;
+  void *boxed = gitilante_box_gobject(g_object_ref(instance));
+  g_signal_func(sd->id, boxed, moonbit_from_cstr(""), 0, 0);
+}
+
+uint64_t gitilante_connect_notify(void *handle, const char *signal, int32_t id) {
+  return (uint64_t)g_signal_connect_data(
+      gitilante_unbox(handle), signal, G_CALLBACK(trampoline_notify),
+      gitilante_sig_new(id, 0), (GClosureNotify)gitilante_sig_free, 0);
+}
+
+static void trampoline_mark_set(void *instance, void *iter, void *mark,
+                                gpointer user_data) {
+  (void)iter;
+  (void)mark;
+  GitilanteSigData *sd = (GitilanteSigData *)user_data;
+  if (g_signal_func == NULL)
+    return;
+  void *boxed = gitilante_box_gobject(g_object_ref(instance));
+  g_signal_func(sd->id, boxed, moonbit_from_cstr(""), 0, 0);
+}
+
+
+double gitilante_widget_y_in_parent(void *handle) {
+  GtkWidget *widget = (GtkWidget *)gitilante_unbox(handle);
+  GtkWidget *parent = gtk_widget_get_parent(widget);
+  if (parent == NULL)
+    return 0.0;
+  graphene_point_t point = GRAPHENE_POINT_INIT(0.0f, 0.0f);
+  graphene_point_t out;
+  if (!gtk_widget_compute_point(widget, parent, &point, &out))
+    return 0.0;
+  return (double)out.y;
 }

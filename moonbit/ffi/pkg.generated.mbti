@@ -9,9 +9,21 @@ import {
 // Values
 pub fn add_css(String) -> Unit
 
+pub fn adjustment_get_lower(Obj) -> Double
+
+pub fn adjustment_get_page_size(Obj) -> Double
+
+pub fn adjustment_get_upper(Obj) -> Double
+
+pub fn adjustment_get_value(Obj) -> Double
+
+pub fn adjustment_set_value(Obj, Double) -> Unit
+
 pub fn adw_application(String) -> Obj
 
 pub fn adw_application_window(Obj) -> Obj
+
+pub fn alert_dialog_choose(Obj, Obj) -> Unit
 
 pub fn alert_dialog_new(String, String, String, String) -> Obj
 
@@ -23,11 +35,47 @@ pub fn application_register(Obj) -> Bool
 
 pub fn application_release(Obj) -> Unit
 
+pub fn box_append(Obj, Obj) -> Unit
+
 pub fn box_new(Int32, Int32) -> Obj
+
+pub fn box_remove(Obj, Obj) -> Unit
+
+pub fn box_remove_child(Obj, Obj) -> Unit
+
+pub fn buffer_apply_tag_chars(Obj, Obj, Int32, Int32) -> Unit
+
+pub fn buffer_apply_tag_line(Obj, Obj, Int32) -> Unit
+
+pub fn buffer_apply_tag_line_range(Obj, Obj, Int32, Int32, Int32) -> Unit
+
+pub fn buffer_connect_mark_set(Obj, Int32) -> Unit
 
 pub fn buffer_create_tag(Obj, String) -> Obj
 
+pub fn buffer_create_tag_anon(Obj) -> Obj
+
+pub fn buffer_get_selection_text(Obj) -> String
+
 pub fn buffer_get_text(Obj) -> String
+
+pub fn buffer_has_selection(Obj) -> Bool
+
+pub fn buffer_insert_at_end_tagged(Obj, String, Obj) -> Unit
+
+pub fn buffer_line_char_count(Obj, Int32) -> Int32
+
+pub fn buffer_line_count(Obj) -> Int32
+
+pub fn buffer_remove_all_tags(Obj) -> Unit
+
+pub fn buffer_remove_tag(Obj, Obj) -> Unit
+
+pub fn buffer_selection_end_line(Obj) -> Int32
+
+pub fn buffer_selection_end_line_offset(Obj) -> Int32
+
+pub fn buffer_selection_start_line(Obj) -> Int32
 
 pub fn buffer_set_text(Obj, String) -> Unit
 
@@ -35,15 +83,23 @@ pub fn button_new_icon(String) -> Obj
 
 pub fn button_new_label(String) -> Obj
 
+pub fn button_set_has_frame(Obj, Bool) -> Unit
+
 pub fn button_set_label(Obj, String) -> Unit
 
 pub fn cairo_arc(Int64, Double, Double, Double) -> Unit
 
+pub fn cairo_curve_to(Int64, Double, Double, Double, Double, Double, Double) -> Unit
+
 pub fn cairo_draw_text(Int64, Double, Double, String, Double, Double, Double, Double, Double) -> Unit
+
+pub fn cairo_fill(Int64) -> Unit
 
 pub fn cairo_line_to(Int64, Double, Double) -> Unit
 
 pub fn cairo_move_to(Int64, Double, Double) -> Unit
+
+pub fn cairo_new_path(Int64) -> Unit
 
 pub fn cairo_rectangle(Int64, Double, Double, Double, Double) -> Unit
 
@@ -55,23 +111,83 @@ pub fn cairo_set_line_join(Int64, Int32) -> Unit
 
 pub fn cairo_set_line_width(Int64, Double) -> Unit
 
+pub fn cairo_set_source_rgb(Int64, Double, Double, Double) -> Unit
+
+pub fn cairo_stroke(Int64) -> Unit
+
 pub fn cairo_text_width(Int64, String, Double) -> Double
 
 pub fn clipboard_set_text(String) -> Unit
 
 pub fn connect_close_request(Obj, (Obj) -> Unit) -> UInt64
 
+pub fn connect_key_pressed(Obj, Int32) -> UInt64
+
+pub fn connect_response(Obj, Int32) -> UInt64
+
+pub fn connect_row_activated(Obj, Int32) -> UInt64
+
+pub fn connect_row_selected(Obj, Int32) -> UInt64
+
 pub fn connect_signal(Obj, String, (Obj) -> Unit) -> UInt64
+
+pub fn connect_text(Obj, String, Int32) -> UInt64
+
+pub fn connect_value_changed(Obj, Int32) -> UInt64
+
+pub fn connect_void(Obj, String, Int32) -> UInt64
+
+pub fn dialog_close(Obj) -> Unit
 
 pub fn dialog_new() -> Obj
 
+pub fn dialog_present(Obj, Obj) -> Unit
+
+pub fn dialog_set_child(Obj, Obj) -> Unit
+
+pub fn dialog_set_size(Obj, Int32, Int32) -> Unit
+
 pub fn dialog_set_title(Obj, String) -> Unit
+
+pub fn drawing_area_new() -> Obj
+
+pub fn drawing_area_set_content_width(Obj, Int32) -> Unit
+
+pub fn drawing_area_set_draw(Obj, Int32) -> Unit
 
 pub fn editable_get_text(Obj) -> String
 
 pub fn editable_set_text(Obj, String) -> Unit
 
+pub fn entry_new() -> Obj
+
+pub fn entry_select_region(Obj, Int32, Int32) -> Unit
+
 pub fn entry_set_placeholder(Obj, String) -> Unit
+
+pub fn event_controller_key_new() -> Obj
+
+pub fn file_is_regular(String) -> Bool
+
+pub fn flow_box_insert(Obj, Obj, Int32) -> Unit
+
+pub fn flow_box_is_empty(Obj) -> Bool
+
+pub fn flow_box_new() -> Obj
+
+pub fn flow_box_remove_all(Obj) -> Unit
+
+pub fn flow_box_set_column_mode(Obj) -> Unit
+
+pub fn gesture_click_new() -> Obj
+
+pub fn gesture_click_set_propagation(Obj, Int32) -> Unit
+
+pub fn gesture_connect_pressed(Obj, Int32) -> UInt64
+
+pub fn gesture_connect_released(Obj, Int32) -> Unit
+
+pub fn gesture_set_button(Obj, Int32) -> Unit
 
 pub fn gget_bool(Obj, String) -> Bool
 
@@ -91,6 +207,18 @@ pub fn gset_str(Obj, String, String) -> Unit
 
 pub fn gtk_application(String) -> Obj
 
+pub fn header_bar_new() -> Obj
+
+pub fn header_bar_pack_end(Obj, Obj) -> Unit
+
+pub fn header_bar_pack_start(Obj, Obj) -> Unit
+
+pub fn header_bar_set_title_widget(Obj, Obj) -> Unit
+
+pub fn idle_add(Int32) -> Unit
+
+pub fn idle_once(() -> Unit) -> Unit
+
 pub fn image_new_icon(String) -> Obj
 
 pub fn init_dispatchers() -> Unit
@@ -101,7 +229,11 @@ pub fn label_new(String) -> Obj
 
 pub fn label_set_ellipsize(Obj, Int32) -> Unit
 
+pub fn label_set_markup(Obj, String) -> Unit
+
 pub fn label_set_max_width_chars(Obj, Int32) -> Unit
+
+pub fn label_set_selectable(Obj, Bool) -> Unit
 
 pub fn label_set_text(Obj, String) -> Unit
 
@@ -109,13 +241,53 @@ pub fn label_set_wrap(Obj, Bool) -> Unit
 
 pub fn label_set_xalign(Obj, Double) -> Unit
 
+pub fn launch_default(String) -> Bool
+
+pub fn listbox_append(Obj, Obj) -> Unit
+
+pub fn listbox_get_selected_row(Obj) -> Obj?
+
+pub fn listbox_new() -> Obj
+
+pub fn listbox_remove(Obj, Obj) -> Unit
+
+pub fn listbox_row_at_index(Obj, Int32) -> Obj?
+
+pub fn listbox_row_count(Obj) -> Int32
+
+pub fn listbox_row_get_index(Obj) -> Int32
+
+pub fn listbox_row_height(Obj, Int32) -> Double
+
+pub fn listbox_row_new() -> Obj
+
+pub fn listbox_row_set_activatable(Obj, Bool) -> Unit
+
+pub fn listbox_row_set_child(Obj, Obj) -> Unit
+
+pub fn listbox_row_set_selectable(Obj, Bool) -> Unit
+
+pub fn listbox_row_y(Obj, Int32) -> Double
+
+pub fn listbox_select_row(Obj, Obj) -> Unit
+
+pub fn listbox_set_activate_on_single_click(Obj, Bool) -> Unit
+
+pub fn listbox_set_selection_mode(Obj, Int32) -> Unit
+
+pub fn listbox_unselect_all(Obj) -> Unit
+
 pub fn on_alert_response(Obj, (Int32) -> Unit) -> Unit
 
 pub fn on_close_request(Obj, () -> Unit) -> Unit
 
 pub fn on_draw(Obj, (Int64, Int32, Int32) -> Unit) -> Unit
 
+pub fn on_focus_events(Obj, () -> Unit, () -> Unit) -> Unit
+
 pub fn on_gesture_pressed(Obj, (Int32, Int32) -> Unit) -> Unit
+
+pub fn on_gesture_released(Obj, () -> Unit) -> Unit
 
 pub fn on_key_pressed(Obj, (Int32, Int32) -> Bool) -> Unit
 
@@ -123,15 +295,85 @@ pub fn on_listbox_row_activated(Obj, (Int32) -> Unit) -> Unit
 
 pub fn on_listbox_row_selected(Obj, (Int32) -> Unit) -> Unit
 
+pub fn on_mark_set(Obj, () -> Unit) -> Unit
+
 pub fn on_signal(Obj, String, (SignalEvent) -> Unit) -> Unit
 
 pub fn on_signal_text(Obj, String, (SignalEvent) -> Unit) -> Unit
 
 pub fn on_value_changed(Obj, () -> Unit) -> Unit
 
+pub fn overlay_add_overlay(Obj, Obj) -> Unit
+
+pub fn overlay_new() -> Obj
+
+pub fn overlay_set_child(Obj, Obj) -> Unit
+
+pub fn paned_new(Int32) -> Obj
+
+pub fn paned_set_end_child(Obj, Obj) -> Unit
+
+pub fn paned_set_position(Obj, Int32) -> Unit
+
+pub fn paned_set_resize_start_child(Obj, Bool) -> Unit
+
+pub fn paned_set_shrink_start_child(Obj, Bool) -> Unit
+
+pub fn paned_set_start_child(Obj, Obj) -> Unit
+
+pub fn popover_attach(Obj, Obj) -> Unit
+
+pub fn popover_new() -> Obj
+
+pub fn popover_popdown(Obj) -> Unit
+
+pub fn popover_popup(Obj) -> Unit
+
+pub fn popover_set_child(Obj, Obj) -> Unit
+
+pub fn reveal_char_offset(Obj, Obj, Obj, Int32) -> Unit
+
+pub fn reveal_offset(Obj, Obj, Obj, Int32, Int32) -> Unit
+
+pub fn scrolled_window_get_vadjustment(Obj) -> Obj
+
+pub fn scrolled_window_new() -> Obj
+
+pub fn scrolled_window_set_child(Obj, Obj) -> Unit
+
+pub fn scrolled_window_set_policy(Obj, Int32, Int32) -> Unit
+
+pub fn search_entry_new() -> Obj
+
+pub fn set_draw_func(FuncRef[(Int32, Int64, Int32, Int32) -> Unit]) -> Unit
+
+pub fn set_signal_func(FuncRef[(Int32, Obj, Bytes, Int32, Int32) -> Int32]) -> Unit
+
+pub fn source_buffer_guess_language(Obj, String) -> Unit
+
+pub fn source_buffer_new() -> Obj
+
+pub fn source_buffer_set_highlight(Obj, Bool) -> Unit
+
 pub fn source_buffer_set_language_for_path(Obj, String) -> Unit
 
+pub fn source_buffer_set_scheme_for_dark(Obj, Bool) -> Unit
+
+pub fn source_view_new() -> Obj
+
+pub fn source_view_new_with_buffer(Obj) -> Obj
+
+pub fn spawn_argv(Array[String]) -> Bool
+
+pub fn spinner_new() -> Obj
+
+pub fn spinner_start(Obj) -> Unit
+
+pub fn spinner_stop(Obj) -> Unit
+
 pub fn style_dark() -> Bool
+
+pub fn style_manager_default() -> Obj
 
 pub fn style_manager_is_dark() -> Bool
 
@@ -141,13 +383,69 @@ pub fn tag_set_int(Obj, String, Int32) -> Unit
 
 pub fn tag_set_rgb(Obj, String, Double, Double, Double) -> Unit
 
+pub fn tag_set_rgba(Obj, String, Double, Double, Double, Double) -> Unit
+
 pub fn tag_set_str(Obj, String, String) -> Unit
+
+pub fn text_buffer_new() -> Obj
+
+pub fn text_view_new() -> Obj
+
+pub fn text_view_scroll_to_line(Obj, Obj, Int32) -> Unit
 
 pub fn text_view_scroll_to_mark(Obj, Obj, String, Double) -> Unit
 
+pub fn text_view_set_accepts_tab(Obj, Bool) -> Unit
+
+pub fn text_view_set_buffer(Obj, Obj) -> Unit
+
+pub fn text_view_set_cursor_visible(Obj, Bool) -> Unit
+
+pub fn text_view_set_editable(Obj, Bool) -> Unit
+
+pub fn text_view_set_highlight_current_line(Obj, Bool) -> Unit
+
+pub fn text_view_set_margins(Obj, Int32, Int32, Int32, Int32) -> Unit
+
+pub fn text_view_set_monospace(Obj, Bool) -> Unit
+
+pub fn text_view_set_pixels(Obj, Int32, Int32) -> Unit
+
+pub fn text_view_set_wrap_mode(Obj, Int32) -> Unit
+
+pub fn timeout_add_ms(Int32, Int32) -> Unit
+
+pub fn timeout_once(Int32, () -> Unit) -> Unit
+
 pub fn toast_overlay_add_toast(Obj, String) -> Unit
 
+pub fn toast_overlay_new() -> Obj
+
+pub fn toast_overlay_set_child(Obj, Obj) -> Unit
+
+pub fn toggle_button_get_active(Obj) -> Bool
+
+pub fn toggle_button_new_label(String) -> Obj
+
+pub fn toggle_button_set_active(Obj, Bool) -> Unit
+
+pub fn toggle_button_set_group(Obj, Obj) -> Unit
+
+pub fn toolbar_view_add_top_bar(Obj, Obj) -> Unit
+
+pub fn toolbar_view_new() -> Obj
+
+pub fn toolbar_view_set_content(Obj, Obj) -> Unit
+
+pub fn widget_add_controller(Obj, Obj) -> Unit
+
 pub fn widget_add_css_class(Obj, String) -> Unit
+
+pub fn widget_connect_focus(Obj, Int32, Int32) -> Unit
+
+pub fn widget_detach_popovers(Obj) -> Unit
+
+pub fn widget_first_child(Obj) -> Obj?
 
 pub fn widget_grab_focus(Obj) -> Unit
 
@@ -179,6 +477,8 @@ pub fn widget_set_vexpand(Obj, Bool) -> Unit
 
 pub fn widget_set_visible(Obj, Bool) -> Unit
 
+pub fn widget_set_width_request(Obj, Int32) -> Unit
+
 pub fn widget_unparent(Obj) -> Unit
 
 pub fn widget_width(Obj) -> Int32
@@ -191,6 +491,8 @@ pub fn window_is_active(Obj) -> Bool
 
 pub fn window_present(Obj) -> Unit
 
+pub fn window_set_content(Obj, Obj) -> Unit
+
 pub fn window_set_default_size(Obj, Int32, Int32) -> Unit
 
 pub fn window_set_title(Obj, String) -> Unit
@@ -200,6 +502,8 @@ pub fn window_title_new(String, String) -> Obj
 pub fn window_title_set_subtitle(Obj, String) -> Unit
 
 pub fn window_title_set_title(Obj, String) -> Unit
+
+pub fn write_stdout(String) -> Unit
 
 // Errors
 

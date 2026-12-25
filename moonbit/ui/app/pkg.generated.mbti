@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ric/gitilante/ui/app"
+
+import {
+  "moonbitlang/core/debug",
+  "ric/gitilante/cli",
+  "ric/gitilante/git/repository",
+}
+
+// Values
+pub async fn run(@repository.Repository, @cli.InitialView) -> Unit
+
+// Errors
+
+// Types and methods
+type App
+
+type ChangesRow
+
+type ChangesView
+
+type Command
+
+type CommitDiffCache
+
+type ConflictCallbacks
+
+type ConflictSession
+
+type DiffCallbacks
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FileChoice {
+  FileChoiceNone
+  KeepFile
+  DeleteFile
+  UseVersionA
+  UseVersionB
+  ResolveAsDeleted
+}
+
+type FilePreviewCache
+
+type GitOp
+
+type GraphGutter
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HistoryMode {
+  HistoryRepository
+  HistoryFile(String, String)
+}
+
+type HistoryView
+
+type HunkTarget
+
+type MatchLoc
+
+type RefreshData
+
+type RenderedDiff
+
+type SearchBar
+
+type SearchDialog
+
+type SearchTarget
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Selection {
+  StagedSel(String)
+  UnstagedSel(String)
+  UntrackedSel(String)
+  CommitSel(String)
+  ConflictedSel(String)
+  FilePreviewSel(String, Int32?)
+}
+
+type TargetState
+
+// Type aliases
+
+// Traits

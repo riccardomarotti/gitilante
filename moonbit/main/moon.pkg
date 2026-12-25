@@ -3,7 +3,10 @@ pkgtype(kind: "executable")
 supported_targets = "native"
 
 import {
-  "ric/gitilante/ffi" @ffi,
   "moonbitlang/core/async" @async,
-  "moonbitlang/core/ref",
+  "moonbitlang/core/env" @env,
+  "ric/gitilante/cli" @cli,
+  "ric/gitilante/git/error" @error,
+  "ric/gitilante/ui/app" @app,
+  "ric/gitilante/ffi" @ffi,
 }

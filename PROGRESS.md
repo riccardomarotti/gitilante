@@ -77,54 +77,101 @@ Full suite: `cd moonbit && moon test --target native` → **289 passed**.
 - **Paths**: stored as (possibly lossy) Strings; the one Rust test asserting
   raw-byte path equality was adapted accordingly (noted in the test).
 
-## Phase 5 — FFI surface (IN PROGRESS)
+## Phase 5 — FFI surface (COMPLETE)
 
-- `ffi/ui_shim.c` + `ffi/ui.mbt` + `ffi/ui_runtime.mbt`: compiled and linked
-  into the module; provides:
-  - generic GObject property get/set, widget ops (visibility, expand, margins,
-    CSS classes, tooltips, sensitivity, focus, unparent, size queries);
-  - generic signal dispatcher (`gitilante_set_signal_func`) with connect
-    helpers: void, text-bearing (entries), listbox row selected/activated,
-    gesture pressed (coordinates), close-request, key-pressed (returns bool),
-    adjustment value-changed, alert-dialog response;
-  - draw dispatcher (`gitilante_set_draw_func`) passing cairo_t as Int64,
-    with cairo + pango text helpers;
-  - constructors/methods for Box, Label, Button, Image, Spinner,
-    ScrolledWindow, Adjustment, Paned, ListBox/Row, Entry, SearchEntry,
-    TextView / SourceView / SourceBuffer, text buffer + tags (line and
-    char ranges), sourceview language guess + style scheme by dark mode,
-    ToolbarView, HeaderBar, WindowTitle, ToastOverlay/Toast, DrawingArea,
-    GestureClick, EventControllerKey, AdwDialog, AdwAlertDialog, CSS
-    provider, clipboard, window content.
-  - MoonBit-side runtime: handler registries (`on_signal`, `on_signal_text`,
-    `on_listbox_row_selected`, `on_listbox_row_activated`, `on_key_pressed`,
-    `on_gesture_pressed`, `on_close_request`, `on_draw`, `on_value_changed`,
-    `on_alert_response`).
-- NOT yet verified end-to-end (no widget construction exercised at runtime
-  beyond Phase 0's window/application).
+- `ffi/ui_shim.c` + `ffi/ui.mbt` + `ffi/ui_runtime.mbt`: C shim + bindings
+  for GLib/GTK4/libadwaita/GtkSourceView 5/cairo/pango:
+  - boxed GObject handles, property get/set, widget operations, cairo
+    drawing/pango text, CSS, clipboard, toasts (with timeouts), dialogs,
+    alert dialogs, popovers, flow boxes, overlays, source view/buffers;
+  - single MoonBit signal dispatcher with trampolines per signal shape
+    (void, text-bearing editable, listbox row, gesture pressed/released,
+    close-request, key-pressed returning bool, `notify::*` with GParamSpec,
+    text buffer `mark-set` with iter/mark, adjustment value-changed,
+    alert-dialog response); idle/timeout one-shot callbacks;
+  - draw dispatcher passing `cairo_t*` as Int64;
+  - process spawning by argv (no shell) and desktop default launch.
 
-## Remaining work (Phases 6-7)
+## Phases 6-7 — GTK UI (COMPLETE)
 
-1. **UI package (`ui/app`, `ui/main_window`, `ui/changes`, `ui/history`,
-   `ui/diff_view`, `ui/search`, `ui/search_dialog`, `ui/conflict_view`,
-   `ui/graph_gutter`, `ui/syntax`, `ui/clipboard` GTK glue)** — mirror
-   `src/ui/*.rs` using the FFI in `ffi/ui.mbt`. Verified pure logic already
-   exists in `ui/folding`, `ui/splitting`, `ui/clipboard`,
-   `ui/external_editor`.
-2. **`main` package**: CLI argument parsing (`parse_args` from `src/main.rs`
-   including `--` handling, `-h`, `-V`, error exit code 2), usage text,
-   `cli::resolve_open_target`, then launch the GUI.
-3. Add remaining FFI pieces if needed while porting: `Popover` context menus
-   (clipboard actions/Open in Editor), `MenuButton` + `gio::Menu` for the
-   fold menu, `AdwStyleManager` dark notify, window `is-active` notify/idle,
-   external editor `gio::AppInfo::launch_default_for_uri`,
-   `TextView` selection handling for partial line staging in the diff view,
-   `GtkSourceView` gutter/marker drawing (Phase 0 shell + cairo helpers are
-   ready).
-4. Verify each feature interactively (headless: `xvfb-run`) against this
-   repository, matching README features and `src/ui` behavior, then update
-   this file.
+Package `ui/app` reproduces the Rust UI (`src/ui/*.rs`):
+- `app.mbt`: App state, window construction (AdwApplicationWindow,
+  AdwHeaderBar + WindowTitle + refresh/fold/spinner, ToolbarView,
+  ToastOverlay, Paned with Changes+History sidebar and diff panel with
+  search bar), async command loop on the MoonBit runtime (queue + one
+  in-flight command at a time, generation checks for stale results),
+  refresh/history pagination/selection/rendering dispatch, search
+  navigation and flashing, folding/splitting state, conflict sessions
+  and guarded applies, Git operations, confirmations, toasts, keyboard
+  shortcuts (Ctrl+R/F/Shift+F/Q, s/u/d/r with suspension while typing).
+- `changes.mbt`: collapsible Staged/Unstaged/Conflicted/Untracked sections,
+  change letters, file rows with Stage/Unstage/Discard buttons, row
+  context menu (Open in Editor / Copy path / Copy absolute path).
+- `history.mbt` + `graph_gutter.mbt`: incremental commit list, ref badges
+  (local/remote, current branch bold, detached HEAD), relative author
+  time, Load more footer + scroll-triggered pagination, commit row
+  context menu (Copy commit SHA/info), File History mode with All history
+  and path label, cairo commit graph (lanes, merges, curves, root tails,
+  palette by theme).
+- `diff_view.mbt`: file header with folding toggle/stats/History/Stage/
+  Discard/context menu; hunk header with folding toggle, ops (Stage,
+  Unstage, Discard, Revert), split/unsplit + copy hunk diff context menu;
+  syntax-highlighted hunk body with gutter markers/numbers, add/del line
+  backgrounds, intraline strong spans, dim no-newline markers; selected
+  lines row (Stage/Unstage/Discard selected) driven by buffer selection;
+  untracked placeholder view, metadata view, binary placeholder, read-only
+  file preview with line numbers and search flash.
+- `conflict_view.mbt`: header with operation description, block counter,
+  per-block disclosure and resolved status, operation-aware source panels
+  with intraline marks, choice buttons (current/incoming/both/reset),
+  editable Result with live custom resolution, diff3 base disclosure
+  (Show/Hide base), file-level presentations (keep/delete, resolve as
+  deleted, whole-file choice for binary/non-UTF-8, already manually
+  resolved, unsupported), guarded apply/mark-resolved/refresh.
+- `search_bar.mbt`: Ctrl+F bar with regex toggle, counter, prev/next
+  buttons, Enter/Shift+Enter/Escape, highlights that win over intraline,
+  auto-reveal of collapsed hunks, scroll reveal.
+- `search_dialog.mbt`: Ctrl+Shift+F AdwDialog with debounced queries,
+  regex/case (Aa smart/sensitive/insensitive) toggles, scope buttons
+  (All/Changes/Files/Contents/History/History Changes), Added/Removed
+  filter, grouped result rows with markup-highlighted snippets and ref
+  badges, keyboard navigation/activation, error display, stale-search
+  generation guard.
+- `main/main.mbt`: CLI parsing (`-h`, `-V`, `--`, reject unknown options/
+  extra paths with exit 2), `cli::resolve_open_target`, runs the GUI;
+  clean exit on Ctrl+Q and window close; file path opens File History.
+
+### Runtime verification (Xvfb, GDK_BACKEND=x11, GSK_RENDERER=cairo)
+
+Interactively verified with screenshots/xdotool against real temp repos:
+window layout & diff rendering with syntax colors + gutter + intraline;
+changes sidebar selection/sections collapse; hunk stage/unstage/discard
+(buttons and S/U/D/R shortcuts); discard confirmation dialogs; staged/
+unstaged/untracked diff views; partial line selection actions staging
+selected lines; file header actions + context menus (copy path toast,
+Open in Editor via configured argv, Copy diff/SHA); folding (file/hunk
+and fold menu), split hunk/Unsplit; search bar (matches, counter, Enter/
+Shift+Enter, escape, regex error, auto-reveal collapsed hunks);
+search dialog (grouped results, Changes scope + Added filter, regex,
+invalid regex error, History Changes -S, activation to preview/commit
+with flash); history graph (branches/convergence), commit diff, File
+History + All history + path filter, pagination (200 + scroll load,
+exhausted state); conflict solver (labels, choose/apply, manual Result
+edit, diff3 base, binary whole-file, modify/delete delete, manually
+resolved marking, stale apply detection toast, conflict fold menu,
+block collapse); refresh (Ctrl+R), CLI file-path startup, clean exit
+via Ctrl+Q and window close.
 
 ## Test counts (current)
 
-`cd moonbit && moon test --target native` → 289 tests, all passing.
+`cd moonbit && moon test --target native` → 299 tests, all passing
+(289 backend/logic + 10 UI white-box tests).
+
+## Known minor deviations
+
+- Sidebar initial width fixed at 340 px (Rust measures natural width and
+  clamps to 280..40% of the window).
+- Hunk bodies use GtkSourceView directly instead of extracting SourceView
+  style tags into a plain TextView; visual output matches.
+- Binary conflict previews render lossy text including embedded NULs
+  through a length-aware buffer setter.
